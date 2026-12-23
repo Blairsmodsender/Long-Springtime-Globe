@@ -8,6 +8,8 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
 - Tap a country, region or space agency zone for its flag and details.
+- Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are implied history.
+- Tap **History** at the bottom for the story of the whole world.
 - Switch worlds in the row at the bottom to see which agencies hold what.
 - Tap a station to learn about it: Space Station Unity, the International Lunar Space Station or the Artificial Martian Magnetospheric Complex.
 - Search for any place by name.
@@ -15,6 +17,8 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 ## Open straight on a world
 
 Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
+
+You can also link to a country's history, such as [Italy](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-ITA) or [Bharat](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-BHA).
 
 ## Use it offline
 
