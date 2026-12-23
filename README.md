@@ -1,1 +1,31 @@
-Since people are getting interested in my world, here is the territories of the red planet in the world of The Long Springtime
+# The Long Springtime Globe
+
+An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and eleven other worlds, from the Moon and Mars to Ceres, Vesta, Callisto and Titan.
+
+**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 9 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
+
+## What you can do
+
+- Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
+- Tap a country, region or space agency zone for its flag and details.
+- Switch worlds in the row at the bottom to see which agencies hold what.
+- Tap a station to learn about it: Space Station Unity, the International Lunar Space Station or the Artificial Martian Magnetospheric Complex.
+- Search for any place by name.
+
+## Open straight on a world
+
+Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
+
+## Use it offline
+
+Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser on a computer. It is one file and needs no internet connection.
+
+## Credits
+
+- World, lore, maps and claims: Blair
+- Space Station Unity art: Radar Arin ([r4d4r1n.carrd.co](https://r4d4r1n.carrd.co))
+- Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
+- Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
+- Globe built with Claude from Blair's maps and lore
+
+The station art belongs to its artists. Please ask them before reusing it.
