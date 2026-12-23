@@ -8,7 +8,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
 - Tap a country, region or space agency zone for its flag and details.
-- Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are implied history.
+- Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
 - Tap **History** at the bottom for the story of the whole world.
 - Switch worlds in the row at the bottom to see which agencies hold what.
 - Tap a station to learn about it: Space Station Unity, the International Lunar Space Station or the Artificial Martian Magnetospheric Complex.
