@@ -1,6 +1,6 @@
 # The Long Springtime Globe
 
-An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and thirteen other worlds, from the Moon and Mars to Europa, Enceladus and Titan.
+An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and sixteen other worlds, from the Moon and Mars to Europa, Titan and Iapetus.
 
 **[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 11 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
 
@@ -12,6 +12,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 - Tap **History** at the bottom for the story of the whole world, or **Alien life** to see which other worlds are living ones.
 - Switch worlds in the row at the bottom to see which agencies hold what.
 - Tap a station to learn about it: Space Station Unity, the International Lunar Space Station or the Artificial Martian Magnetospheric Complex.
+- Tap the IPV Yeong, the first fusion ship, on its way home from Saturn above Earth.
 - Search for any place by name.
 
 ## Open straight on a world
@@ -27,9 +28,10 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 ## Credits
 
 - World, lore, maps and claims: Blair
-- Space Station Unity art: Radar Arin ([r4d4r1n.carrd.co](https://r4d4r1n.carrd.co))
+- Space Station Unity art, and two of the IPV Yeong pictures: Radar Arin ([r4d4r1n.carrd.co](https://r4d4r1n.carrd.co))
+- The other IPV Yeong pictures: Blair, made in Kerbal Space Program
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
 - Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
 - Globe built with Claude from Blair's maps and lore
 
-The station art belongs to its artists. Please ask them before reusing it.
+The station and ship art belongs to its artists. Please ask them before reusing it.
