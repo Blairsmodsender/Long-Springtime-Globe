@@ -1,15 +1,15 @@
 # The Long Springtime Globe
 
-An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and eleven other worlds, from the Moon and Mars to Ceres, Vesta, Callisto and Titan.
+An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and thirteen other worlds, from the Moon and Mars to Europa, Enceladus and Titan.
 
-**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 9 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
+**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 11 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
 
 ## What you can do
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
-- Tap **History** at the bottom for the story of the whole world.
+- Tap **History** at the bottom for the story of the whole world, or **Alien life** to see which other worlds are living ones.
 - Switch worlds in the row at the bottom to see which agencies hold what.
 - Tap a station to learn about it: Space Station Unity, the International Lunar Space Station or the Artificial Martian Magnetospheric Complex.
 - Search for any place by name.
@@ -29,7 +29,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - World, lore, maps and claims: Blair
 - Space Station Unity art: Radar Arin ([r4d4r1n.carrd.co](https://r4d4r1n.carrd.co))
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
-- Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
+- Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
 - Globe built with Claude from Blair's maps and lore
 
 The station art belongs to its artists. Please ask them before reusing it.
