@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Long Springtime cities</title>
+<meta name="claude:search" content="An interactive 3D view of two alternate-history cities in 2008: New York with the Twin Towers still standing, and Chicago built to the 1909 Burnham Plan with a uniform-height lakefront and free-height towers inland, both with skyscrapers and a bridge that were designed but never built. Orbit, jump between views, change the time of day, hide the never-built designs and move Chicago's height limit. A skyline explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14222c;--pane:#fff;--acc:#176b5e;--line:#cfd8d8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#a9c3d3;color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;background:none;cursor:pointer;padding:0 14px;white-space:nowrap}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#view{position:fixed;inset:0}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#labels span{position:absolute;left:0;top:0;font-size:13px;font-weight:600;line-height:1.2;background:#fff;color:var(--ink);padding:3px 7px;border-radius:3px;white-space:nowrap}
+#labels span::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:#fff}
+#head{position:fixed;left:16px;top:14px;right:16px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;pointer-events:none}
+#head>*{pointer-events:auto}
+h1{font:400 clamp(26px,5vw,40px)/1.05 Marcellus,Georgia,serif;margin:0;background:var(--pane);padding:9px 14px 7px;border-radius:4px}
+#back{background:var(--ink);color:#fff;border-radius:4px;font-weight:600}#back[hidden]{display:none}
+.seg{display:flex;background:var(--pane);border-radius:4px;padding:3px}
+.seg button{border-radius:3px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#wait{position:fixed;left:16px;top:50%;background:var(--pane);padding:10px 14px;border-radius:4px}
+</style>
+<div id="view"></div><div id="labels"></div>
+<div id="head"><button id="back" hidden>‹ Back to globe</button><h1 id="title">New York, 2008</h1>
+<div class="seg" id="city"><button id="c-ny" aria-pressed="true">New York</button><button id="c-chi" aria-pressed="false">Chicago</button></div></div>
+<p id="wait">Raising the city…</p>
+<style>
+#pane{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(760px,calc(100% - 24px));background:var(--pane);border-radius:6px;padding:10px 12px 12px}
+#pane .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#views{display:flex;overflow-x:auto;gap:4px;margin-bottom:8px;border-bottom:1px solid var(--line);padding:3px 3px 6px}
+#views button{flex:none;border-radius:3px}#views [aria-pressed=true]{color:var(--acc);font-weight:600;box-shadow:inset 0 -3px var(--acc)}
+#pane .seg{border:1px solid var(--line)}
+#rule{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:8px}#rule[hidden]{display:none}
+#rule label{font-size:14px}#rule b{font-weight:600}input[type=range]{width:100%;height:32px;accent-color:var(--acc);margin:0}
+#note{margin:8px 2px 0;font-size:14px}
+body.bare #more,body.bare #labels,body.bare #lab{display:none}
+body.bare #pane{width:auto;padding:3px}
+@media(max-width:520px){#pane .seg button{padding:0 10px}}
+</style>
+<div id="pane"><div id="more"><div id="views"></div>
+<div class="row"><div class="seg" id="time"><button id="t-0">Day</button><button id="t-1" aria-pressed="true">Golden hour</button><button id="t-2">Night</button></div><button id="unb" aria-pressed="true">Hide never-built</button></div>
+<div id="rule" hidden><label for="s-b">Capped zone: <b id="o-b"></b><input id="s-b" type="range" min="2" max="12" value="5"></label>
+<label for="s-h">Height limit: <b id="o-h"></b><input id="s-h" type="range" min="130" max="400" step="10" value="260"></label></div>
+<p id="note"></p></div><div class="row"><button id="hide">Hide controls</button><button id="lab" aria-pressed="true">Hide labels</button></div></div>
+<script src="three/three.min.js"></script>
+<script src="three/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),T=THREE,phone=Math.min(innerWidth,innerHeight)<600;
+/* ---------- renderer, sky, light ---------- */
+const R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
+R.setPixelRatio(Math.min(devicePixelRatio,phone?1.6:1.75));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;$('view').append(R.domElement);
+R.domElement.setAttribute('aria-label','3D city. Drag to orbit, pinch or scroll to zoom, two fingers or right-drag to move.');
+const S=new T.Scene(),cam=new T.PerspectiveCamera(42,1,5,40000),ctl=new T.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.maxPolarAngle=1.565;ctl.minDistance=120;ctl.maxDistance=11000;ctl.screenSpacePanning=false;
+S.fog=new T.FogExp2(0xffffff,.00009);
+const sun=new T.DirectionalLight(0xffffff,1),hemi=new T.HemisphereLight(0xffffff,0x776f66,1);
+sun.castShadow=true;sun.shadow.mapSize.set(phone?2048:4096,phone?2048:4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=2;
+const sc=sun.shadow.camera;sc.left=sc.bottom=-2300;sc.right=sc.top=2300;sc.near=100;sc.far=14000;S.add(sun,sun.target,hemi);
+const U={night:{value:0},time:{value:0},top:{value:new T.Color},hor:{value:new T.Color},sunC:{value:new T.Color},sunD:{value:new T.Vector3},dens:{value:.00009}};
+/* colours here are display colours, so sky, fog and water meet at one horizon */
+const P=[{top:'#3b78b8',hor:'#cfdee6',sun:'#fff4e2',el:.72,i:1.45,h:.72,sky:'#cfe2f5',n:0},
+{top:'#50709f',hor:'#f4c79c',sun:'#ffb071',el:.2,i:2.5,h:.72,sky:'#b9c6e0',n:.07},
+{top:'#0a1226',hor:'#36405a',sun:'#8ea6d8',el:.6,i:.45,h:.42,sky:'#5c74ad',n:1}];
+const GL=`uniform vec3 top,hor,sunC,sunD;uniform float night,time,dens;
+float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+vec3 skyAt(vec3 d){float y=max(d.y,0.);vec3 c=mix(hor,top,1.-exp(-y*4.2));float s=max(dot(d,sunD),0.);
+c+=sunC*(pow(s,8.)*.16+pow(s,60.)*.2)*(1.-night*.8);return c;}`;
+const sky=new T.Mesh(new T.SphereGeometry(20000,32,20),new T.ShaderMaterial({uniforms:U,side:T.BackSide,depthWrite:false,fog:false,
+vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:GL+`varying vec3 d;void main(){vec3 v=normalize(d);vec3 c=skyAt(v);
+if(v.y>.01){vec2 p=v.xz/(v.y+.12)*1.6;float q=ns(p)*.5+ns(p*2.1+3.)*.27+ns(p*4.3)*.15+ns(p*9.)*.08;
+float k=smoothstep(.5,.78,q)*smoothstep(.01,.16,v.y);c=mix(c,mix(hor*1.08,vec3(.12,.14,.2),night),k*.6*(1.-night*.5));
+vec2 g=floor(v.xz/(v.y+.3)*170.);c+=step(.9975,h1(g))*smoothstep(.5,1.,night)*(1.-k)*.8*smoothstep(.1,.4,v.y)*.6;}
+float s=dot(v,sunD);c+=sunC*smoothstep(.99955,.9997,s);gl_FragColor=vec4(c,1.);}`}));
+sky.frustumCulled=false;sky.renderOrder=-1;S.add(sky);
+const sea=new T.Mesh(new T.PlaneGeometry(60000,60000).rotateX(-Math.PI/2),new T.ShaderMaterial({uniforms:U,
+vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+fragmentShader:GL+`varying vec3 w;void main(){vec3 v=w-cameraPosition;float D=length(v);v/=D;float f=1./(1.+D*.0012);
+vec2 p=w.xz*.03;float t=time*.35;float a=ns(p+t)+.5*ns(p*2.7-t*1.3)+.3*ns(p*7.+t*2.);
+float b=ns(p.yx*1.1-t+9.)+.5*ns(p.yx*2.9+t)+.3*ns(p.yx*6.3-t*2.);
+vec3 n=normalize(vec3((a-.9)*.3*f,1.,(b-.9)*.3*f));vec3 r=reflect(v,n);r.y=abs(r.y);
+float F=.05+.95*pow(1.-max(dot(-v,n),0.),4.);vec3 deep=mix(vec3(.09,.25,.31),vec3(.02,.04,.07),night);deep*=mix(vec3(1),hor*1.1,.6);
+vec3 c=mix(deep,skyAt(r),clamp(F,0.,.92));c+=sunC*pow(max(dot(r,sunD),0.),160.)*.9*(1.-night*.6);
+c=mix(hor,c,exp(-dens*dens*D*D));gl_FragColor=vec4(c,1.);}`}));S.add(sea);
+/* ---------- facade material ---------- styles: 0 plain, 1 masonry, 2 glass, 3 pinstripe steel, 4 stone piers, 5 slate roof, 6 street */
+const M=new T.MeshStandardMaterial({vertexColors:true,roughness:.85,metalness:0});
+M.onBeforeCompile=s=>{Object.assign(s.uniforms,{night:U.night,top:U.top,hor:U.hor,sunC:U.sunC,sunD:U.sunD,time:U.time,dens:U.dens});
+s.vertexShader='attribute vec4 aF;varying vec4 vF;varying vec3 vWP,vWN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvF=aF;vWP=position;vWN=normal;');
+s.fragmentShader=GL+'varying vec4 vF;varying vec3 vWP,vWN;float gW,gG;\n'+s.fragmentShader
+.replace('#include <color_fragment>',`#include <color_fragment>
+gW=0.;gG=0.;float st=floor(vF.z+.5),sd=vF.w,lit=0.;vec3 em=vec3(0);
+if(st>.5&&st<4.5&&abs(vWN.y)<.6){
+ vec2 cell=st<1.5?vec2(3.4,3.7):st<2.5?vec2(2.6,3.9):st<3.5?vec2(4.06,3.7):vec2(4.2,3.8);
+ vec2 g=vF.xy/cell,fw=fwidth(g),f=fract(g),id=floor(g);
+ vec2 lo=st<1.5?vec2(.27,.2):st<2.5?vec2(.06,.2):st<3.5?vec2(.3,-1.):vec2(.26,.12),hi=st<1.5?vec2(.73,.78):st<2.5?vec2(.94,.98):st<3.5?vec2(.7,2.):vec2(.74,.88);
+ vec2 e=max(fw,.02);vec2 k=smoothstep(lo-e,lo+e,f)*(1.-smoothstep(hi-e,hi+e,f));
+ vec2 av=min(hi-lo,1.);k=mix(k,av,smoothstep(.35,.9,fw));gW=k.x*k.y;gG=st<2.5&&st>1.5?1.:.45;
+ float far=smoothstep(.4,1.4,max(fw.x,fw.y));vec2 gr=vec2(floor(id.x/3.),id.y);
+ float on=mix(step(.62-.12*gG,h1(id+sd*91.)*.6+h1(gr+sd*37.)*.4),.36,far);
+ lit=gW*on;vec3 warm=mix(vec3(1.,.72,.4),vec3(.85,.92,1.),step(.72,h1(id*1.7+sd*13.))*gG);
+ em=warm*lit*night*(st>2.5&&st<3.5?1.5:.95);
+ diffuseColor.rgb*=mix(vec3(1),st<2.5&&st>1.5?vec3(.42,.5,.56):st>2.5&&st<3.5?vec3(.42,.43,.46):vec3(.3,.32,.36),gW);
+ diffuseColor.rgb*=.9+.1*h1(vec2(id.y,sd));
+}
+if(st>4.5&&st<5.5&&abs(vWN.y)<.9){float q=step(.35,fract(vF.x/7.))*step(fract(vF.x/7.),.62);diffuseColor.rgb*=1.-.35*q*(1.-smoothstep(.2,.6,fwidth(vF.x/7.)));}
+if(st>5.5){float q=ns(vWP.xz*.05);em=vec3(1.,.6,.28)*night*(.16+.3*q*q);diffuseColor.rgb*=.92+.12*q;}
+if(st<5.5)diffuseColor.rgb*=mix(.62,1.,smoothstep(0.,55.,vWP.y));`)
+.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.35,gW*gG);')
+.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=em;')
+.replace('#include <fog_fragment>',`if(gW>0.){vec3 V=normalize(vWP-cameraPosition),N=normalize(vWN);vec3 r=reflect(V,N);r.y=abs(r.y);
+float F=.12+.6*pow(1.-max(dot(-V,N),0.),3.);gl_FragColor.rgb=mix(gl_FragColor.rgb,skyAt(r),F*gW*gG*(1.-night*.7));}
+#include <fog_fragment>`);};
+/* ---------- geometry batch: everything is a prism on a polygon footprint ---------- */
+let B,seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[rnd()*a.length|0];
+const newB=()=>({p:[],n:[],c:[],f:[],labels:[],trees:[],red:[]});
+const col={};const C=h=>col[h]||(col[h]=new T.Color(h).convertSRGBToLinear());
+function tri(a,b,c,k,fa,fb,fc,st,sd){const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.hypot(x,y,z);if(l<1e-6)return;x/=l;y/=l;z/=l;
+B.p.push(...a,...b,...c);for(let i=0;i<3;i++){B.n.push(x,y,z);B.c.push(k.r,k.g,k.b)}
+B.f.push(fa[0],fa[1],st,sd,fb[0],fb[1],st,sd,fc[0],fc[1],st,sd)}
+/* pts [x,z][]; o.top = scale of the upper outline, o.pts2 = explicit upper outline, o.y2 = per-corner heights, o.roof = roof colour */
+function prism(pts,y0,y1,k,st=0,o={}){let A=0;const n=pts.length;for(let i=0;i<n;i++){const a=pts[i],b=pts[(i+1)%n];A+=a[0]*b[1]-b[0]*a[1]}
+if(A<0){pts=[...pts].reverse();if(o.pts2)o.pts2=[...o.pts2].reverse();if(o.y2)o.y2=[...o.y2].reverse();if(o.b)o.b=[...o.b].reverse()}
+let cx=0,cz=0;for(const q of pts){cx+=q[0]/n;cz+=q[1]/n}const s=o.top??1,up=o.pts2||(s===1?pts:pts.map(q=>[cx+(q[0]-cx)*s,cz+(q[1]-cz)*s]));
+const c=C(k),sd=rnd();let u=0;for(let i=0;i<n;i++){const j=(i+1)%n,a=pts[i],b=pts[j],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+const a0=[a[0],o.b?o.b[i]:y0,a[1]],b0=[b[0],o.b?o.b[j]:y0,b[1]],ya=o.y2?o.y2[i]:y1,yb=o.y2?o.y2[j]:y1,a1=[up[i][0],ya,up[i][1]],b1=[up[j][0],yb,up[j][1]];
+tri(a0,a1,b0,c,[u,y0],[u,ya],[u+L,y0],st,sd);tri(b0,a1,b1,c,[u+L,y0],[u,ya],[u+L,yb],st,sd);u+=Math.round(L/3)*3+30}
+if(s<.02)return;const rc=C(o.roof||(st===6?k:st===0?k:'#8b8a86')),rs=st===6?6:0,Y=i=>o.y2?o.y2[i]:y1;
+const F=n<5?[[0,1,2],[0,2,3]].slice(0,n-2):T.ShapeUtils.triangulateShape(up.map(q=>new T.Vector2(q[0],q[1])),[]);
+for(let [i,j,m] of F){const a=up[i],b=up[j],d=up[m];if((b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0])>0)[j,m]=[m,j];
+tri([up[i][0],Y(i),up[i][1]],[up[j][0],Y(j),up[j][1]],[up[m][0],Y(m),up[m][1]],rc,[0,0],[0,0],[0,0],rs,sd)}}
+const rect=(x,z,w,d,a=0)=>{const c=Math.cos(a),s=Math.sin(a);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+i*w/2*c-j*d/2*s,z+i*w/2*s+j*d/2*c])};
+const ngon=(x,z,r,n,a=0)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(a+i*6.28319/n),z+r*Math.sin(a+i*6.28319/n)]);
+const cham=(x,z,w,d,q)=>{const a=w/2,b=d/2;return[[-a+q,-b],[a-q,-b],[a,-b+q],[a,b-q],[a-q,b],[-a+q,b],[-a,b-q],[-a,-b+q]].map(p=>[x+p[0],z+p[1]])};
+const box=(x,z,w,d,y0,y1,k,st,o)=>prism(rect(x,z,w,d,o&&o.a||0),y0,y1,k,st,o);
+const spire=(x,z,r,y0,y1,k='#d8dbdc')=>prism(ngon(x,z,r,6),y0,y1,k,0,{top:.15});
+function dome(x,z,r,y,h,k,n=24,lant=.14){let m=9;for(let i=0;i<m;i++){const a=i/m*1.45,b=(i+1)/m*1.45;prism(ngon(x,z,r*Math.cos(a),n),y+h*Math.sin(a),y+h*Math.sin(b),k,0,{pts2:ngon(x,z,r*Math.cos(b),n)})}
+prism(ngon(x,z,r*lant,8),y+h*.98,y+h*1.16,'#e9e4d6');prism(ngon(x,z,r*lant*1.1,8),y+h*1.16,y+h*1.34,k,0,{top:0})}
+function colonnade(x,z,w,d,y,h,k,a=0){const c=Math.cos(a),s=Math.sin(a),n=Math.round(w/7);for(let i=0;i<=n;i++)for(const j of[-1,1]){const lx=-w/2+w*i/n,lz=j*d/2;prism(ngon(x+lx*c-lz*s,z+lx*s+lz*c,1.5,6),y,y+h,k)}}
+/* stacked setback tower */
+function deco(x,z,w,d,h,k,st=4,tiers=[[1,.0,.45],[.76,.45,.72],[.55,.72,.92],[.34,.92,1]]){for(const[t,a,b]of tiers)box(x,z,w*t,d*t,4+h*a,4+h*b,k,st)}
+const lab=(n,x,y,z)=>B.labels.push({n,v:new T.Vector3(x,y,z)});
+const inP=(x,z,P)=>{let r=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])r=!r}return r};
+const segD=(x,z,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t)};
+const tree=(x,z,s=1)=>B.trees.push([x,z,s*rr(.75,1.3)]);
+const STONE=['#d9d0bd','#cfc4ae','#c9b99c','#e0dacb','#bfae95','#d4cbbb'],BRICK=['#9c6650','#a8745a','#8a5a48','#b08a6c','#c4a182','#d2c4a8'],GLASS=['#8fa6b2','#7d95a5','#a3b4b8','#6f8794','#9a9c98','#5d6b74'];
+function tower(x,z,w,d,h){const g=rnd();if(g<.4){const k=pick(GLASS);box(x,z,w,d,4,4+h,k,2);if(rnd()<.6)box(x,z,w*.6,d*.6,4+h,10+h,'#6c7074')}
+else if(g<.75){const k=pick(STONE);box(x,z,w,d,4,4+h*.5,k,1);box(x,z,w*.78,d*.78,4+h*.5,4+h*.82,k,1);box(x,z,w*.55,d*.55,4+h*.82,4+h,k,1);if(rnd()<.3)prism(rect(x,z,w*.55,d*.55),4+h,4+h+w*.4,pick(['#5f8f80','#4f5a62','#a28a5a']),5,{top:0})}
+else{const k=pick(STONE);box(x,z,w,d,4,4+h,k,4);box(x,z,w*.7,d*.5,4+h,9+h,'#77756f')}if(h>170)B.red.push(x,h+12,z)}
+const low=(x,z,w,d,h)=>{box(x,z,w,d,4,4+h,pick(rnd()<.6?BRICK:STONE),1);if(h>25&&rnd()<.35)box(x+rr(-5,5),z,6,6,4+h,9+h,'#6d5b4c')};
+function finish(){const G=new T.Group,g=new T.BufferGeometry;for(const[a,b,n]of[['position','p',3],['normal','n',3],['color','c',3],['aF','f',4]])g.setAttribute(a,new T.BufferAttribute(new Float32Array(B[b]),n));
+const m=new T.Mesh(g,M);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;G.add(m);
+const tg=new T.IcosahedronGeometry(1,1),tm=new T.InstancedMesh(tg,treeM,B.trees.length),o=new T.Object3D,cc=new T.Color;
+B.trees.forEach(([x,z,s],i)=>{o.position.set(x,4+6*s,z);o.scale.set(5.2*s,6.4*s,5.2*s);o.rotation.y=i;o.updateMatrix();tm.setMatrixAt(i,o.matrix);cc.setHSL(.23+((i*37)%11)/140,.38,.22+((i*17)%9)/90).convertSRGBToLinear();tm.setColorAt(i,cc)});
+tm.castShadow=tm.receiveShadow=true;tm.frustumCulled=false;G.add(tm);
+const rg=new T.BufferGeometry;rg.setAttribute('position',new T.Float32BufferAttribute(B.red,3));G.add(new T.Points(rg,redM));
+G.labels=B.labels;B=null;return G}
+const treeM=new T.MeshStandardMaterial({roughness:1,flatShading:true}),redM=new T.PointsMaterial({color:0xff3b2e,size:3.2,sizeAttenuation:false,transparent:true,opacity:0});
+const GRASS='#6f8a4d',STREET='#77767a',PAVE='#c8c2b4';
+/* ---------- New York ---------- */
+const LL=(la,lo)=>{const N=(la-40.748)*111050,E=(lo+73.9857)*84400,s=.4848,c=.8746;return[E*c-N*s,-(E*s+N*c)]},LP=a=>a.map(q=>LL(q[0]/1e4+40,-q[1]/1e4-73));
+function bridge(a,t1,t2,b,th,dk,k,stone){const D=(p,q,w,y0,y1,c)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]),an=Math.atan2(q[1]-p[1],q[0]-p[0]);prism(rect((p[0]+q[0])/2,(p[1]+q[1])/2,l,w,an),y0,y1,c)};
+D(a,b,26,dk,dk+4,k);const an=Math.atan2(t2[1]-t1[1],t2[0]-t1[0]),nx=-Math.sin(an),nz=Math.cos(an);
+for(const t of[t1,t2]){if(stone){for(const o of[-15,0,15])prism(rect(t[0]+nx*o,t[1]+nz*o,13,7,an),0,th-16,'#b59f80');prism(rect(t[0],t[1],14,38,an),th-16,th,'#b59f80');prism(rect(t[0],t[1],18,46,an),0,dk-4,'#a8937a')}
+else{for(const o of[-14,14])prism(rect(t[0]+nx*o,t[1]+nz*o,8,5,an),0,th,k);for(const y of[th-6,th*.7,dk+6])prism(rect(t[0],t[1],5,30,an),y,y+5,k)}}
+const cab=(p,q,yp,yq,sag,n)=>{for(const o of[-13,13]){let L;for(let i=0;i<=n;i++){const t=i/n,x=p[0]+(q[0]-p[0])*t+nx*o,z=p[1]+(q[1]-p[1])*t+nz*o,y=yp+(yq-yp)*t-sag*4*t*(1-t);
+if(L){const e=.9;prism([[L[0]-nx*e,L[2]-nz*e],[x-nx*e,z-nz*e],[x+nx*e,z+nz*e],[L[0]+nx*e,L[2]+nz*e]],0,0,'#6a6f70',0,{y2:[L[1],y,y,L[1]],b:[L[1]-1.6,y-1.6,y-1.6,L[1]-1.6]});}
+if(i%1===0&&y>dk+5)box(x,z,.7,.7,dk,y,'#7b8080');L=[x,y,z]}}};
+cab(t1,t2,th,th,th-dk-8,22);cab(a,t1,dk+4,th,6,9);cab(t2,b,th,dk+4,6,9)}
+function buildNY(){B=newB();seed=20081;
+const I=LP([[7030,10165],[7055,10180],[7110,10178],[7175,10165],[7190,10130],[7290,10115],[7420,10095],[7500,10085],[7570,10050],[7630,10010],[7720,9945],[7800,9890],[8000,9740],[8200,9600],[8200,9340],[8000,9290],[7900,9370],[7820,9430],[7750,9420],[7680,9485],[7580,9580],[7500,9670],[7430,9715],[7350,9740],[7270,9715],[7190,9735],[7110,9770],[7095,9880],[7075,9990],[7040,10070],[7010,10120]]);
+const BK=LP([[6400,10350],[6750,10180],[6850,10080],[6960,10000],[7040,9900],[7050,9800],[7020,9740],[7130,9690],[7300,9620],[7440,9590],[7560,9510],[7700,9370],[7850,9250],[8000,9000],[8000,8200],[6300,8200]]),
+NJ=LP([[6500,11100],[6900,10620],[7000,10400],[7160,10325],[7370,10255],[7600,10230],[7650,10190],[7900,10000],[8200,9760],[8500,9500],[8500,10900],[6500,12200]]);
+for(const L of[I,BK,NJ])prism(L,-6,4,STREET,6);
+const GI=LP([[6937,10165],[6930,10130],[6905,10118],[6885,10140],[6862,10195],[6838,10250],[6842,10268],[6872,10250],[6905,10212],[6928,10195]]);prism(GI,-6,4,GRASS);
+for(let i=0;i<900;i++){const c=LL(40.6912,-74.0158),x=c[0]+rr(-420,420),z=c[1]+rr(-420,420);if(inP(x,z,GI)&&inP(x+22,z,GI)&&inP(x-22,z,GI))i%14?i%3||tree(x,z):box(x,z,44,15,4,16,'#9c6650',1)}prism(LP([[7500,9618],[7600,9560],[7725,9408],[7715,9395],[7590,9535],[7495,9605]]),-6,4,GRASS);
+const [ex,ez]=LL(40.6995,-74.0396);box(ex,ez,300,180,-6,4,GRASS);box(ex,ez-30,150,40,4,22,'#a8634a',1);for(const i of[-1,1])for(const j of[-1,1])dome(ex+i*50,ez-30+j*14,6,22,12,'#5f8f80',8);
+/* parks */
+box(-325,-4120,830,4150,3,6,GRASS);prism(ngon(-300,-5000,240,14),6,7.5,'#7fa3b5');prism(ngon(-420,-3350,130,12),6,7.5,'#7fa3b5');
+for(let i=0;i<(phone?1500:2600);i++){const x=rr(-730,80),z=rr(-6100,-2060);if(Math.hypot(x+300,z+5000)>250&&Math.hypot(x+420,z+3350)>140)tree(x,z,1.25)}
+const bat=LL(40.7032,-74.0158);for(let i=0;i<130;i++){const x=bat[0]+rr(-150,150),z=bat[1]+rr(-130,130);if(inP(x,z,I))tree(x,z)}
+const G=[],keep=(la,lo,r)=>{const q=LL(la,lo);G.push([q[0],q[1],r]);return q};keep(40.7032,-74.0158,170);keep(40.7127,-74.0060,90);keep(40.7308,-73.9973,90);keep(40.7536,-73.9832,75);keep(40.7359,-73.9906,70);keep(40.742,-73.988,75);
+for(const[la,lo]of[[40.7127,-74.006],[40.7308,-73.9973],[40.7536,-73.9832],[40.7359,-73.9906],[40.742,-73.988]]){const q=LL(la,lo);prism(ngon(q[0],q[1],62,10),4,5,GRASS);for(let i=0;i<34;i++){const a=rnd()*6.3,r=rr(10,60);tree(q[0]+r*Math.cos(a),q[1]+r*Math.sin(a))}}
+/* World Trade Center */
+{const n=LL(40.7122,-74.0133),s=[n[0]+88,n[1]+112];G.push([n[0]+30,n[1]+40,190],[n[0]+20,n[1]-150,70]);
+box(n[0]+55,n[1]+50,330,330,4,6,'#cbc5ba');
+const T3='#b4b8ba';for(const[q,h]of[[n,417],[s,415]]){const f=w=>cham(q[0],q[1],w,w,2.6);
+prism(f(63.4),6,28,'#a9adae',4);let y=28;for(const b of[[150,158],[276,284],[400,408]]){prism(f(63.4),y,b[0],T3,3);prism(f(63.2),b[0],b[1],'#7a7f82',0);y=b[1]}prism(f(63.4),y,h+4,T3,3,{roof:'#9b9d9d'});box(q[0],q[1],38,38,h+4,h+8,'#8a8d8e');B.red.push(q[0]+28,h+10,q[1]+28)}
+prism(ngon(n[0],n[1],5,8),421,434,'#cfd2d2');spire(n[0],n[1],2.6,434,530,'#e8e6e2');B.red.push(n[0],532,n[1]);
+box(n[0]+5,n[1]+112,30,95,6,78,'#b9b6ae',4);box(s[0]+90,s[1]+30,60,80,6,42,'#3f4144',4);box(n[0]+145,n[1]-55,110,75,6,42,'#3f4144',4);box(n[0]+20,n[1]-75,90,50,6,38,'#3f4144',4);
+prism(ngon(n[0]+95,n[1]+5,13,20),6,7.4,'#7f8f95');dome(n[0]+95,n[1]+5,4,8,4,'#b58a45',12,.05);
+const q=[n[0]+15,n[1]-165];prism([[q[0]-45,q[1]-28],[q[0]+38,q[1]-28],[q[0]+52,q[1]+28],[q[0]-52,q[1]+28]],4,190,'#a8705f',4);
+lab('North Tower, 417 m',n[0],532,n[1]);lab('South Tower, 415 m',s[0],428,s[1]);lab('7 World Trade Center (original)',q[0],196,q[1]);
+/* World Financial Center */
+const W=[[-150,115,150,0],[-165,10,172,1],[-150,-95,200,2],[-165,-200,140,3]];for(const[a,b,h,t]of W){const x=n[0]+a,z=n[1]+b;G.push([x,z,55]);box(x,z,56,56,4,h*.55,'#b9a08c',1);box(x,z,50,50,h*.55,h,'#94a0a4',2);
+if(t===1)dome(x,z,24,h,22,'#5f8f80',16,.06);else prism(rect(x,z,50,50),h,h+(t===2?30:16),'#5f8f80',5,{top:t===2?0:.5})}
+box(n[0]-128,n[1]-45,44,40,4,38,'#a9c3c6',2);lab('World Financial Center',n[0]-150,234,n[1]-95)}
+/* landmarks */
+const at=(la,lo,r)=>keep(la,lo,r);let q;
+q=at(40.7484,-73.9857,68);{const[x,z]=q,k='#cfc6b4';box(x,z,129,57,4,28,k,4);box(x,z,104,50,28,95,k,4);box(x,z,78,46,95,300,k,4);box(x,z,62,40,300,324,k,4);prism(cham(x,z,24,24,5),324,366,'#c5c9c8',4);prism(ngon(x,z,8,10),366,385,'#c9cdcc',0,{top:.5});spire(x,z,2,385,447);B.red.push(x,449,z);lab('Empire State Building',x,449,z)}
+q=at(40.7516,-73.9755,48);{const[x,z]=q,k='#d5d3cb';box(x,z,62,60,4,70,k,1);box(x,z,44,44,70,125,k,1);box(x,z,34,34,125,240,k,4);let w=32;for(let i=0;i<7;i++){const y=240+i*7.5;prism(cham(x,z,w,w,w*.16),y,y+7.5,'#d9dedf',i%2?2:0,{top:.84});w*=.84}prism(rect(x,z,w,w),292,323,'#e3e7e7',0,{top:0});B.red.push(x,325,z);lab('Chrysler Building',x,325,z)}
+q=at(40.7556,-73.9847,55);{const[x,z]=q;prism(rect(x,z,72,60),4,230,'#a9c0c8',2,{top:.86});prism(rect(x-8,z,46,48),230,292,'#b4cad0',2,{top:.6,y2:[262,292,292,262]});spire(x+14,z-8,3,262,370);B.red.push(x+14,372,z-8);lab('Bank of America Tower (nearly finished)',x+14,372,z-8)}
+q=at(40.756,-73.9901,48);{const[x,z]=q;prism(cham(x,z,58,48,6),4,232,'#b9bdbb',2);spire(x,z,2,232,323);lab('New York Times Building',x,323,z)}
+q=at(40.7069,-74.0098,34);{const[x,z]=q;deco(x,z,56,46,232,'#cfc3ac');prism(rect(x,z,20,17),236,270,'#5f8f80',5,{top:.1});spire(x,z,1.4,268,287);lab('40 Wall Street',x,288,z)}
+q=at(40.7065,-74.0076,32);{const[x,z]=q;deco(x,z,46,40,250,'#c7b18d');prism(ngon(x,z,7,8),254,268,'#dfe6e4');spire(x,z,2,268,294);lab('70 Pine Street',x,295,z)}
+q=at(40.7124,-74.0083,38);{const[x,z]=q,k='#ddd6c4';box(x,z,60,46,4,115,k,4);box(x,z,26,26,115,190,k,4);box(x,z,20,20,190,212,k,4);prism(rect(x,z,20,20),212,245,'#5f8f80',5,{top:0});lab('Woolworth Building',x,246,z)}
+q=at(40.7078,-74.0089,40);box(q[0],q[1],86,35,4,252,'#b4b8ba',4);
+q=at(40.7097,-74.011,42);box(q[0],q[1],72,50,4,230,'#3c4144',2);
+q=at(40.7054,-74.0095,30);deco(q[0],q[1],48,44,226,'#cfc5b0');q=at(40.7032,-74.0092,45);box(q[0],q[1],90,44,4,213,'#a9a69f',4);
+q=at(40.7062,-74.0085,28);box(q[0],q[1],46,40,4,205,'#a5b0ad',2);prism(rect(q[0],q[1],46,40),205,231,'#5f7f78',5,{top:.5});
+q=at(40.7585,-73.9702,42);{const[x,z]=q;for(const[a,b]of[[0,-20],[0,20],[20,0],[-20,0]])box(x+a,z+b,8,8,4,38,'#c9cdce');prism(rect(x,z,48,48),38,283,'#d5dadc',2,{y2:[283,283,240,240],roof:'#c2c8ca'});lab('Citigroup Center',x,284,z)}
+q=at(40.7534,-73.9767,52);{const[x,z]=q;box(x,z,110,80,4,40,'#aca79c',4);prism(cham(x,z,96,38,16),40,250,'#b9b3a7',4);lab('MetLife Building',x,251,z)}
+q=at(40.7527,-73.9772,40);box(q[0],q[1]+42,100,60,4,36,'#cfc4ac',4);
+q=at(40.7589,-73.9793,55);{const[x,z]=q,k='#cdc6b6';box(x,z,92,32,4,215,k,4);box(x+6,z,70,28,215,263,k,4);box(x-62,z,28,44,4,60,k,4);lab('Rockefeller Center',x,264,z)}
+for(const[la,lo,h,w,d,k,s]of[[40.7639,-73.9726,219,68,34,'#d8dad6',4],[40.7525,-73.9681,266,44,24,'#4d4a44',2],[40.7638,-73.9748,214,70,32,'#59636a',2],[40.7601,-73.9816,233,62,34,'#c6c1b4',4],[40.7594,-73.9822,210,62,34,'#b9b5aa',4],[40.7586,-73.9826,184,62,34,'#c0b8a8',4],[40.7515,-73.993,233,70,36,'#55606a',2],[40.7613,-73.9735,197,56,34,'#b88f7c',4],[40.7572,-73.9726,170,52,34,'#4a4238',2],[40.764,-73.9797,240,30,28,'#b7a58c',1],[40.7617,-73.968,225,40,40,'#9fb4bd',2],[40.7558,-73.9862,251,48,44,'#8798a0',2]]){q=at(la,lo,Math.max(w,d)*.62);box(q[0],q[1],w,d,4,h,k,s);B.red.push(q[0],h+4,q[1])}
+q=LL(40.7558,-73.9862);spire(q[0],q[1],2.5,251,341);
+q=at(40.7685,-73.983,58);for(const i of[-1,1])prism([[q[0]+i*22-14,q[1]-26],[q[0]+i*22+14,q[1]-20],[q[0]+i*22+14,q[1]+20],[q[0]+i*22-14,q[1]+26]],4,233,'#7f95a0',2);box(q[0],q[1],90,64,4,60,'#8a9ca4',2);lab('Time Warner Center',q[0],234,q[1]);
+q=at(40.7624,-73.987,42);deco(q[0],q[1],54,46,205,'#b99a80',1,[[1,0,.6],[.85,.6,1]]);prism(rect(q[0],q[1],44,38),209,241,'#5f8f80',5,{top:0});
+q=at(40.7566,-73.9743,45);{const[x,z]=q,k='#c9c1b0';box(x,z,110,54,4,90,k,1);for(const i of[-1,1]){box(x,z+i*13,44,17,90,175,k,1);dome(x,z+i*13,6,175,12,'#5f8f80',10)}}
+q=at(40.7413,-73.9875,28);{const[x,z]=q;box(x,z,24,26,4,165,'#e2ddd0',1);prism(rect(x,z,24,26),165,205,'#d7d1c2',5,{top:.2});spire(x,z,2.5,204,217,'#caa64c')}
+q=at(40.7489,-73.968,60);box(q[0]+20,q[1],22,87,4,158,'#8fb0ab',2);prism(cham(q[0]+20,q[1]-105,60,80,14),4,30,'#dcdad2');lab('United Nations',q[0]+20,160,q[1]);
+q=at(40.713,-74.0037,34);deco(q[0],q[1],80,38,170,'#d8cfbb',4,[[1,0,.6],[.3,.6,.85],[.18,.85,1]]);
+q=at(40.7411,-73.9897,32);prism([[q[0]-4,q[1]-28],[q[0]+1,q[1]-28],[q[0]+15,q[1]+28],[q[0]-14,q[1]+28]],4,91,'#cbbd9f',1);
+if(unbuilt){
+/* Metropolitan Life North Building, 100-storey telescoping scheme */
+{const c=LL(40.7413,-73.9875),x=c[0]+50,z=c[1]-61,k='#d6ccb6',H=410;G.push([x,z,84]);
+for(const[w,d,a,b]of[[122,56,0,.17],[112,54,.17,.235],[98,52,.235,.31],[86,48,.31,.44],[78,45,.44,.62],[72,42,.62,.84],[66,38,.84,.93],[52,30,.93,1]]){const y0=4+H*a,y1=4+H*b,e=(y1-y0)*.12;
+box(x,z,w,d*.62,y0,y1-e,k,4);box(x,z,w*.86,d*.82,y0,y1-e*.5,k,4);box(x,z,w*.64,d,y0,y1,k,4);box(x,z,w*.3,d*1.05,y0,y1+e*.6,k,4)}
+B.red.push(x,H+14,z);lab('Metropolitan Life North, 100 floors',x,H+16,z)}
+/* New York Stock Exchange tower, 33 Wall Street: masonry box, faceted glass above */
+{const[x,z]=keep(40.7064,-74.0102,52),k='#a9c2cc';box(x,z,82,76,4,57,'#d9d0bd',4);box(x,z,84,78,50,53,'#e7e1d3');
+prism(cham(x,z,62,54,7),57,150,k,2,{pts2:cham(x+2,z,58,52,15)});prism(cham(x+2,z,58,52,15),150,235,k,2,{pts2:cham(x,z,54,46,7)});prism(cham(x,z,54,46,7),235,278,k,2,{pts2:cham(x,z,46,38,14),y2:[262,266,278,278,274,270,262,258]});
+B.red.push(x,282,z);lab('NYSE Tower, 33 Wall Street',x,282,z)}
+/* Brooklyn-Battery Bridge: two suspension bridges meeting at a mid-harbor anchorage */
+{const a=LL(40.7015,-74.0145),b=LL(40.6868,-74.0045),t=q=>[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q],k='#a3adb0';
+bridge(a,t(.12),t(.385),t(.5),112,46,k);bridge(t(.5),t(.615),t(.88),b,112,46,k);const m=t(.5),an=Math.atan2(b[1]-a[1],b[0]-a[0]);prism(rect(m[0],m[1],62,40,an),-4,54,'#b8b1a3');
+const via=P=>{for(let i=0;i<P.length-1;i++){const p=P[i],q=P[i+1],l=Math.hypot(q[0]-p[0],q[1]-p[1]),A=Math.atan2(q[1]-p[1],q[0]-p[0]);const y0=46-34*i/(P.length-1),y1=46-34*(i+1)/(P.length-1),R4=rect((p[0]+q[0])/2,(p[1]+q[1])/2,l+6,24,A);prism(R4,0,0,k,0,{y2:[y0+4,y1+4,y1+4,y0+4],b:[y0,y1,y1,y0]});for(let u=.1;u<1;u+=.25)prism(rect(p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,4,18,A),4,y0+(y1-y0)*u,k);G.push([p[0],p[1],34],[(p[0]+q[0])/2,(p[1]+q[1])/2,34])}};
+via([a,LL(40.7032,-74.0163),LL(40.7052,-74.0168),LL(40.7075,-74.0155),LL(40.7096,-74.0146)]);via([b,LL(40.6850,-74.0028),LL(40.6832,-74.0008),LL(40.6812,-73.9995)]);
+lab('Brooklyn-Battery Bridge',m[0],124,m[1])}}
+/* city fabric */
+const mid=(x,z)=>150*Math.exp(-(((x-230)/560)**2)-(((z+1150)/760)**2)),fi=LL(40.7072,-74.0098),dwn=(x,z)=>165*Math.exp(-(((x-fi[0]+40)/520)**2)-(((z-fi[1])/520)**2));
+const lot=(x,z,w,d)=>{if(!inP(x,z,I)||!inP(x-w*.8,z,I)||!inP(x+w*.8,z,I)||!inP(x,z+d,I))return;for(const g of G)if(Math.abs(x-g[0])<g[2]*.75+w/2&&Math.abs(z-g[1])<g[2]*.75+d/2)return;
+const m=mid(x,z)+dwn(x,z)+(z<-2040?26:z<300?14:0),r=rnd(),h=13+rnd()*13+m*(.25+1.15*r*r);h>75?tower(x,z,w,d,Math.min(h,225)):low(x,z,w,d,h)};
+const av=[-1960,-1680,-1400,-1120,-840,-560,-280,0,140,280,410,550,765,985,1190,1400,1620,1840].map(a=>a+95);
+for(let i=0;i<av.length-1;i++){const a=av[i]+15,b=av[i+1]-15,n=Math.max(2,Math.round((b-a)/44)),w=(b-a)/n;
+for(let z=2600;z>-5600;z-=80){if(z<-2050&&a>-760&&b<100)continue;for(let j=0;j<n;j++){if(z<-3400&&j%2)continue;const ww=z<-3400?w*2:w,x=a+w*(j+(z<-3400?1:.5));for(const s of[-15.5,15.5])lot(x,z+s,Math.min(ww-1.5,b-x+w/2),29)}}}
+for(let x=-1600;x<2300;x+=62)for(let z=2670;z<3900;z+=56){if((x+1600)%248<1)continue;lot(x+rr(-2,2),z,47,43)}
+for(let x=-900;x<2300;x+=48)for(let z=3910;z<5450;z+=46){if((x+900)%192<1)continue;lot(x+rr(-1,1),z,rr(34,41),rr(32,39))}
+/* across the rivers */
+for(const[L,x0,x1,z0,z1]of[[BK,300,5200,-3800,7600],[NJ,-5200,-900,-4200,6000]])for(let x=x0;x<x1;x+=phone?125:104)for(let z=z0;z<z1;z+=phone?125:104){const X=x+rr(-12,12),Z=z+rr(-12,12);if(inP(X,Z,L)&&inP(X-50,Z,L)&&inP(X+50,Z,L)&&inP(X,Z+50,L)&&inP(X,Z-50,L))rnd()<.1?tree(X,Z,1.6):low(X,Z,rr(45,80),rr(40,76),rr(8,24)+(rnd()<.03?45:0))}
+q=LL(40.7133,-74.0345);box(q[0],q[1],56,44,4,215,'#9db0b6',2);prism(cham(q[0],q[1],56,44,8),215,242,'#a9bcc2',2,{top:.7});for(let i=0;i<9;i++)tower(q[0]-rr(20,240),q[1]+rr(-480,300),40,36,rr(80,150));lab('Jersey City',q[0],244,q[1]);
+q=LL(40.747,-73.9441);box(q[0],q[1],48,48,4,195,'#6f9a94',2);prism(rect(q[0],q[1],48,48),195,205,'#6f9a94',2,{top:.6});q=LL(40.6925,-73.9875);for(let i=0;i<14;i++)tower(q[0]+rr(-260,260),q[1]+rr(-260,260),38,36,rr(70,130));
+/* bridges and Liberty */
+bridge(LL(40.7105,-74.003),LL(40.7074,-73.9988),LL(40.7043,-73.9947),LL(40.7012,-73.9906),88,40,'#8a8279',1);{const m=LL(40.70585,-73.99675);lab('Brooklyn Bridge',m[0],96,m[1])}
+bridge(LL(40.7135,-73.9937),LL(40.7093,-73.9916),LL(40.7054,-73.9896),LL(40.7012,-73.9875),102,42,'#6f8fa3');bridge(LL(40.717,-73.9825),LL(40.7148,-73.976),LL(40.7122,-73.9685),LL(40.71,-73.962),102,42,'#8d8a88');
+{const a=LL(40.7597,-73.962),b=LL(40.753,-73.946),n=[.14,.34,.5,.68],an=Math.atan2(b[1]-a[1],b[0]-a[0]),L=Math.hypot(b[0]-a[0],b[1]-a[1]),at=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],m=at(.5);prism(rect(m[0],m[1],L,26,an),38,44,'#94897a');for(const t of n){const c=at(t);prism(rect(c[0],c[1],10,26,an),0,100,'#a0937f');for(const s of[-1,1])for(let i=1;i<9;i++){const e=at(t+s*i*.0095);prism(rect(e[0],e[1],4,24,an),44,100-i*6,'#94897a',0,{top:.98})}}}
+{const[x,z]=LL(40.6892,-74.0445);prism(ngon(x,z,125,12),-6,4,GRASS);prism(ngon(x,z,44,11),4,15,'#c6b59b');prism(rect(x,z,24,24),15,47,'#cdbda3',4,{top:.7});const g='#7fb09f';prism(ngon(x,z,6.5,10),47,74,g,0,{top:.55});prism(ngon(x,z,2.4,8),74,81,g);prism(ngon(x,z,3.6,7),80,82.5,g,0,{top:.4});prism(ngon(x+3.5,z,1.3,6),70,90,g);prism(ngon(x+3.5,z,1.8,6),90,96,'#e4bd58',0,{top:.2});box(x-4,z+3,4,1.4,62,69,g);for(let i=0;i<30;i++){const a=rnd()*6.3;tree(x+rr(60,110)*Math.cos(a),z+rr(60,110)*Math.sin(a),.7)}lab('Statue of Liberty',x,100,z)}
+{const m=[-325,-2500];lab('Central Park',m[0],30,m[1])}
+return finish()}
+/* ---------- Chicago ---------- x=0 is Michigan Avenue, +x is the lake, z is south, Madison St = 0, Congress = 600 */
+let unbuilt=true,capB=5,capH=260;const CC=[-1860,600];
+function buildCHI(){B=newB();seed=1909;const H=capH*.3048,zN=-3300,zS=4100,
+edge=z=>z<-555?330:0,
+diag=[[CC,[0,-420]],[CC,[0,1720]],[CC,[-5600,-1900]],[CC,[-5600,3100]],[CC,[-1100,-430]],[CC,[-1100,1630]]];
+const lakeS=[[0,-490],[430,-490],[480,-300],[480,1700],[560,2000],[560,5200],[0,5200]];
+prism([...lakeS.slice(1),[-1030,5200],[-1030,-490]],-6,4,STREET,6);
+prism([[-1095,-440],[-1095,5200],[-9000,5200],[-9000,-6500],[-2380,-6500],[-1700,-2400]],-6,4,STREET,6);
+prism([[430,-555],[-1040,-555],[-1640,-2400],[-2300,-6500],[250,-6500],[420,-2400],[520,-1000]],-6,4,STREET,6);
+/* lakefront park and harbour */
+prism([[22,-470],[420,-470],[468,-300],[468,1700],[545,2010],[545,5100],[22,5100]],3,5.2,GRASS);prism([[372,-575],[425,-575],[505,-1000],[405,-2400],[240,-6000],[180,-6000],[362,-2400]],3,5.2,GRASS);
+box(245,600,440,46,5.2,6,PAVE);for(const x of[120,360])box(x,600,16,2100,5.2,6,PAVE);
+const rib=(P,w)=>{for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],an=Math.atan2(b[1]-a[1],b[0]-a[0]),l=Math.hypot(b[0]-a[0],b[1]-a[1]);prism(rect((a[0]+b[0])/2,(a[1]+b[1])/2,l+w*.35,w,an),-6,5,GRASS);prism(rect((a[0]+b[0])/2,(a[1]+b[1])/2,l+4,9,an),5,5.6,PAVE);for(let t=0;t<1;t+=.1)for(const s of[-.32,.32])tree(a[0]+(b[0]-a[0])*t-Math.sin(an)*w*s,a[1]+(b[1]-a[1])*t+Math.cos(an)*w*s)}};
+const arc=s=>Array.from({length:11},(_,i)=>{const t=i/10*1.36;return[470+900*Math.sin(t),600+s*(140+880*Math.cos(t))]});for(const s of[-1,1]){const P=arc(s);rib(P,70);const e=P[10];prism(ngon(e[0],e[1],52,14),-6,6,PAVE);prism(ngon(e[0],e[1],9,12),6,44,'#e8e2d2',0,{top:.7});dome(e[0],e[1],7,44,8,'#5f8f80',12)}
+rib([[760,2150],[820,2700],[790,3300],[700,3900],[690,4600]],120);
+for(let i=0;i<46;i++){const x=rr(560,1180),z=rr(120,1080);prism([[x-5,z-1.6],[x+6,z],[x-5,z+1.6]],0,1.6,'#f5f3ec');prism([[x-4,z-.2],[x+3,z-.2],[x+3,z+.2],[x-4,z+.2]],2,2.4,'#fff',0,{pts2:[[x-.2,z-.1],[x+.2,z-.1],[x+.2,z+.1],[x-.2,z+.1]],y2:[15,15,15,15]})}
+/* Grant Park: Field Museum on the axis, two flanking halls */
+const hall=(x,z,w,d,h,k='#e6dfcf')=>{box(x,z,w+14,d+14,4,10,'#d7cfbd');box(x,z,w,d,10,10+h,k,4);colonnade(x,z,w+8,d+8,10,h-3,'#efe9da');box(x,z,w+11,d+11,7+h,11+h,k);prism(rect(x,z,w,d),11+h,20+h,'#7d8f88',5,{top:.6})};
+hall(240,600,130,260,26);prism(ngon(240,600,30,20),44,60,'#e6dfcf',4);dome(240,600,29,60,28,'#6f9a8b');hall(240,180,90,170,22);hall(240,1020,90,170,22);
+lab('Field Museum, Grant Park',240,102,600);lab('Yacht harbor',900,14,600);
+for(let z=-440;z<5000;z+=(z>1800?46:27))for(let x=36;x<460;x+=(z>1800?46:27)){if(Math.abs(z-600)<34||Math.abs(x-120)<16||Math.abs(x-360)<16)continue;if(x>140&&x<345&&[180,600,1020].some(c=>Math.abs(z-c)<(c===600?165:115)))continue;if(rnd()<.72)tree(x+rr(-6,6),z+rr(-6,6),1.1)}
+for(let z=-620;z>-3400;z-=30)for(const x of[0,1])tree((z>-1000?400:380)+x*28+rr(-6,6)+(z>-1000?(-620-z)*.14:0),z,1.1);
+/* civic center */
+{const[x,z]=CC,k='#ece6d8';prism(ngon(x,z,430,40),4,5,PAVE);prism(ngon(x,z,140,8,.3927),5,12,'#ddd5c4');prism(ngon(x,z,118,8,.3927),12,18,'#e2dbcb');box(x,z,150,150,18,58,k,4);for(const a of[0,1.5708]){box(x,z,206,64,18,50,k,4,{a});colonnade(x,z,206,70,18,30,'#f3eee2',a);box(x,z,212,76,48,54,k,0,{a});}
+for(const i of[-1,1])for(const j of[-1,1]){box(x+i*66,z+j*66,26,26,58,76,k,4);dome(x+i*66,z+j*66,12,76,14,'#6f9a8b',12)}
+prism(ngon(x,z,58,24),58,74,k);prism(ngon(x,z,49,24),74,112,k,4);for(let i=0;i<24;i++){const a=i*.2618+.13;prism(ngon(x+54*Math.cos(a),z+54*Math.sin(a),2,6),74,106,'#f3eee2')}prism(ngon(x,z,57,24),106,113,k);prism(ngon(x,z,47,24),113,122,k);dome(x,z,46,122,62,'#6f9a8b',24,.16);spire(x,z,1.4,204,216,'#d9b65a');B.red.push(x,217,z);
+for(let i=0;i<12;i++){const a=i*Math.PI/6+Math.PI/12,px=x+300*Math.cos(a),pz=z+300*Math.sin(a);box(px,pz,104,50,4,9,'#d7cfbd',0,{a:a+1.5708});box(px,pz,96,42,9,44,k,4,{a:a+1.5708});colonnade(px,pz,98,50,9,28,'#f3eee2',a+1.5708);prism(rect(px,pz,102,50,a+1.5708),44,56,'#7d8f88',5,{top:.62});}
+for(let i=0;i<150;i++){const a=i*.0419;if(Math.abs(Math.sin(a*2))>.16)for(const r of[205,400])tree(x+r*Math.cos(a),z+r*Math.sin(a),.8)}lab('Civic Center dome',x,218,z)}
+/* Sears Tower stands just past the six-block line; it needs Franklin St to be uncapped */
+const G=[];const line=-125*capB;if(line>-880){const x=-932,z=300,w=22.9,k='#33383c',h=[[205,368,274],[442,442,368],[274,368,205]];for(let i=0;i<3;i++)for(let j=0;j<3;j++)box(x+(i-1)*w,z+(j-1)*w,w,w,4,4+h[j][i],k,2,{roof:'#2b2f32'});for(const s of[-1,1])spire(x+s*11-6,z,2,446,527,'#eeeae2');B.red.push(x-17,528,z,x+5,528,z);G.push([x,z,58]);lab('Sears Tower, 442 m',x,528,z)}
+if(unbuilt){
+/* 7 South Dearborn design, moved past the LaSalle line */
+if(capB<=5){const x=-699,z=34,k='#b9c6cb',R8=w=>cham(x,z,w,w,w*.27);G.push([x,z,46]);box(x,z,74,74,4,52,'#c9ccca',2);
+for(const[w,a,b]of[[50,52,125],[48,131,205],[44,217,268],[43,274,325],[42,331,382],[36,394,436],[33,442,482]])prism(R8(w),a,b,k,2,{roof:'#9aa3a6'});prism(R8(28),52,482,'#6d767a');
+for(const[i,j]of[[-8,5],[8,5],[0,-9]])spire(x+i,z+j,1.9,482,612,'#e9e7e2');B.red.push(x,614,z);lab('7 South Wells, 478 m (610 with masts)',x,614,z)}
+/* Chicago Spire at Wolf Point: concave four-sided plan, 2.4 degrees a floor, one full turn */
+{const x=-955,z=-655,n=75,ring=t=>{const R=t<.55?37-5*t:34.25-33.4*Math.pow((t-.55)/.45,1.7),a=t*6.28319;return Array.from({length:24},(_,i)=>{const q=i*6.28319/24,f=.5+.5*Math.cos(q*4),e=R*(.76+.24*f*f);return[x+e*Math.cos(q+a),z+e*Math.sin(q+a)]})};G.push([x,z,62]);prism(ngon(x,z,56,28),4,7,PAVE);
+for(let i=0;i<n;i++)prism(ring(i/n),7+603*i/n,7+603*(i+1)/n,'#c3d2d6',2,{pts2:ring((i+1)/n),roof:'#c3d2d6'});B.red.push(x,614,z);lab('Chicago Spire, 610 m',x,614,z)}}
+/* Union Station, west bank */
+{const x=-1250,z=300;G.push([x,z,115]);hall(x,z,120,190,30);G.push([x,z+330,95]);hall(x,900-40,120,150,28);lab('Union Station',x,66,z);G.push([x,860,95])}
+const free=(x,z,r)=>{if(Math.hypot(x-CC[0],z-CC[1])<430+r)return 0;for(const g of G)if(Math.abs(x-g[0])<g[2]+r*.7&&Math.abs(z-g[1])<g[2]+r*.7)return 0;for(const d of diag)if(segD(x,z,d[0],d[1])<20+r)return 0;
+if(x+r>-1032&&x-r<-1093&&z>-560)return 0;if(x<-1028+r&&x>-1097-r&&z>-440)return 0;if(z+r>-492&&z-r<-553&&x>-1100-r)return 0;if(z>-553-r&&z<-488+r&&x>-1095)return 0;
+if(z<-440){const cx=z>-2400?-1068-(z+500)*-.316:-1670-(z+2400)*-.16;if(Math.abs(x-cx)<48+r)return 0}return 1};
+const wing=(x,z,w,d,h,k)=>{box(x,z,w,d,4,4+h*.16,k,4);box(x,z,w+1.6,d+1.6,4+h*.16,5.4+h*.16,'#e7e1d3');box(x,z,w,d,5.4+h*.16,h-6,k,1);box(x,z,w+2.4,d+2.4,h-6,h-4.6,'#e7e1d3');prism(rect(x,z,w,d),h-4.6,h+4,'#5d676d',5,{pts2:rect(x,z,Math.max(w-9,3),Math.max(d-9,3)),roof:'#6f777a'})};
+const per=(x,z,W,D,h,simple)=>{const k=pick(STONE),t=24;if(simple){box(x,z,W,D,4,h-4,k,1);prism(rect(x,z,W,D),h-4,h+4,'#5d676d',5,{pts2:rect(x,z,W-10,D-10),roof:'#747b7e'});return}
+wing(x,z-D/2+t/2,W,t,h,k);wing(x,z+D/2-t/2,W,t,h,k);wing(x-W/2+t/2,z,t,D-2*t,h,k);wing(x+W/2-t/2,z,t,D-2*t,h,k)};
+const rows=[];for(let z=600+36+50;z<zS;z+=120)rows.push(z);for(let z=600-36-50;z>zN;z-=120)rows.push(z);
+for(const z of rows)for(let c=0;c<44;c++){const x=edge(z)-22-52-125*c+ (c?0:0),capd=c<capB,near=Math.abs(z-600)<1900&&x>-2700;if(x<-5000)break;
+if(capd){if(free(x,z,62))per(x,z,102,100,H,Math.abs(z-600)>2300);else for(const i of[-1,1])for(const j of[-1,1])if(free(x+i*27,z+j*26,30))per(x+i*27,z+j*26,48,46,H,1);continue}
+const dl=(c-capB)*125,m=230*Math.exp(-((dl/1150)**2))*Math.exp(-(((z-150)/1250)**2))+70*Math.exp(-(((Math.hypot(x-CC[0],z-CC[1])-650)/260)**2)),
+axis=Math.abs(z-600)<90;
+if(axis&&x>CC[0]-1500){if(free(x,z,60))per(x,z,102,100,Math.min(H,62),0);continue}
+if(m<16||!near){if(free(x,z,60)){rnd()<.05?(prism(rect(x,z,100,98),3,5,GRASS),[...Array(9)].forEach(()=>tree(x+rr(-44,44),z+rr(-44,44)))):per(x,z,102,100,rr(20,32),1)}else for(const i of[-1,1])for(const j of[-1,1])if(free(x+i*27,z+j*26,30))per(x+i*27,z+j*26,48,46,rr(18,28),1);continue}
+for(const i of[-1,1])for(const j of[-1,1]){const X=x+i*27,Z=z+j*26;if(!free(X,Z,27))continue;const r=rnd(),h=30+m*(.2+1.05*r*r);h>80?tower(X,Z,rr(36,46),rr(34,44),Math.min(h,320)):low(X,Z,46,44,h)}}
+/* tree-lined boulevards */
+for(let x=-5000;x<0;x+=24)if(Math.abs(x-CC[0])>420&&!(x>-1110&&x<-1015))for(const s of[-19,19])tree(x,600+s,.75);
+for(const d of diag){const[a,b]=d,l=Math.hypot(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/l,uz=(b[1]-a[1])/l;for(let t=440;t<l;t+=26)for(const s of[-13,13]){const x=a[0]+ux*t-uz*s,z=a[1]+uz*t+ux*s;if(!(x>-1112&&x<-1012)&&z>-430)tree(x,z,.7)}}
+/* bascule bridges */
+for(const z of[-335,-95,145,385,600,745,985,1225,1465])box(-1062,z,84,z===600?44:20,4,8,z===600?PAVE:'#8d5a4c');for(const x of[-14,-263,-513,-763])box(x,-522,x===-14?40:20,80,4,8,x===-14?PAVE:'#8d5a4c');
+/* the line itself */
+const lx=line-10;B.labels.push({n:'Height limit ends here, block '+capB,v:new T.Vector3(lx,H+20,-150),line:1});lab('Michigan Avenue',-20,H+8,380);
+return finish()}
+/* ---------- app ---------- */
+const V={ny:[['From the harbor',[-560,95,6500],[190,205,4400]],['Twin Towers',[-1150,330,5350],[-60,215,4580]],['Brooklyn Bridge',[1960,70,4440],[500,150,4590]],['Battery Bridge',[250,900,9050],[600,0,5750]],['Madison Square',[-500,150,800],[215,205,690]],['Midtown',[1350,430,330],[180,130,-900]],['Up the island',[-300,900,6700],[60,60,2400]],['From Central Park',[-330,240,-4100],[60,150,-900]]],
+chi:[['From the lake',[2350,330,1250],[-650,185,250]],['Down Congress axis',[820,260,600],[-1700,70,600]],['The height line',[-420,520,2350],[-840,90,200]],['Spire and river',[-150,330,-1500],[-880,240,-300]],['Civic Center',[-1390,400,1190],[-1860,70,600]],['From the river mouth',[1250,170,-1250],[-750,120,100]],['The whole plan',[2100,2500,2300],[-350,0,560]]]};
+const NOTE={ny:()=>unbuilt?'Manhattan in 2008 with the original World Trade Center, plus three designs our world never finished: Metropolitan Life North, the NYSE Tower and the Brooklyn-Battery Bridge.':'Manhattan in 2008 with the original World Trade Center. Major landmarks are placed and sized from life; the blocks between them are generated.',
+chi:()=>`Counting ${capB} blocks inland from Michigan Avenue puts the line at ${['','','State Street','Dearborn Street','Clark Street','LaSalle Street','Wells Street','Franklin Street'][capB]||'the river and beyond'}. ${capB<=7?'The Sears Tower site falls outside it, so it can still be built.':'The Sears Tower site is now inside the limit, so it is gone.'}${unbuilt&&capB>5?' 7 South Wells is inside it too.':''}`};
+const built={};/* opened from the globe: the frame's name says so and names the city */
+const EMB=/^lsglobe:(\w+)$/.exec(window.name||''),KEY={ny:'new-york',chi:'chicago'},tell=(m,x)=>{if(EMB)parent.postMessage({ls:m,...x},'*')},HK=location.hash.slice(1);
+const START=EMB?EMB[1]:HK==='chicago'?'chi':'ny';if(EMB){$('back').hidden=false;ctl.maxDistance=8200}
+let city=START==='chi'?'chi':'ny',tod=1,labels=true,fly=null,vi=0,cur=null,mix=null;const els=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const st8={};for(const k of['top','hor','sun','sky'])st8[k]=new T.Color;let el,ii,hh,nn;
+function light(a,b,t){for(const k of['top','hor','sun','sky'])st8[k].set(a[k]).lerp(new T.Color(b[k]),t);const L=(k)=>a[k]+(b[k]-a[k])*t;el=L('el');ii=L('i');hh=L('h');nn=L('n');
+U.top.value.copy(st8.top);U.hor.value.copy(st8.hor);U.sunC.value.copy(st8.sun);U.night.value=nn;S.fog.color.copy(st8.hor);
+sun.color.copy(st8.sun).convertSRGBToLinear();sun.intensity=ii;hemi.color.copy(st8.sky).convertSRGBToLinear();hemi.groundColor.set('#8a7f72').convertSRGBToLinear();hemi.intensity=hh;redM.opacity=Math.max(0,nn-.2)*1.2;
+const az=city==='ny'?[-.82,.57]:[.8,.6],c=Math.cos(el);U.sunD.value.set(az[0]*c,Math.sin(el),az[1]*c).normalize();shade()}
+const lastT=new T.Vector3;function shade(){lastT.copy(ctl.target);sun.target.position.copy(ctl.target).setY(0);sun.position.copy(sun.target.position).addScaledVector(U.sunD.value,7000);sun.target.updateMatrixWorld();R.shadowMap.needsUpdate=true}
+function drop(g){S.remove(g);g.children.forEach(m=>{if(m.geometry)m.geometry.dispose();if(m.isInstancedMesh)m.dispose()})}
+function show(){if(cur)S.remove(cur);cur=built[city]||(built[city]=city==='ny'?buildNY():buildCHI());S.add(cur);
+$('labels').innerHTML='';els.length=0;for(const l of cur.labels){const e=document.createElement('span');e.textContent=l.n;$('labels').append(e);els.push([e,l,0])}els.forEach(e=>e[2]=e[0].offsetWidth);
+$('title').textContent=(city==='ny'?'New York':'Chicago')+', 2008';$('rule').hidden=city==='ny';$('c-ny').setAttribute('aria-pressed',city==='ny');$('c-chi').setAttribute('aria-pressed',city!=='ny');
+notes();$('views').innerHTML=V[city].map((v,i)=>`<button id="v-${i}" aria-pressed="${i===vi}">${v[0]}</button>`).join('');light(P[tod],P[tod],0)}
+function notes(){$('note').textContent=city==='ny'?NOTE.ny():NOTE.chi();$('o-b').textContent=capB+' blocks';$('o-h').textContent=capH+' ft'}
+/* narrow screens stand further back so the skyline still fits */
+function goal(i){const[,p,t]=V[city][i],a=new T.Vector3(...p),b=new T.Vector3(...t),k=Math.max(1,Math.min(1.75,1.35/cam.aspect));return[a.sub(b).multiplyScalar(k).add(b),b]}
+function go(i,now){vi=i;document.querySelectorAll('#views button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const[p,t]=goal(i);
+if(now||still){cam.position.copy(p);ctl.target.copy(t);ctl.update();shade();fly=null}else fly={p0:cam.position.clone(),t0:ctl.target.clone(),p,t,s:performance.now()}}
+const v3=new T.Vector3;function place(){const w=innerWidth,h=innerHeight,done=[],L=els.map(e=>{v3.copy(e[1].v);const d=v3.distanceTo(cam.position);v3.project(cam);return{e,d,x:(v3.x+1)*w/2,y:(1-v3.y)*h/2-34,z:v3.z}}).sort((a,b)=>a.d-b.d);
+const top=$('head').getBoundingClientRect().bottom+4,bot=$('pane').getBoundingClientRect().top-24;
+for(const l of L){const W=l.e[2],x=l.x-W/2,ok=labels&&l.z<1&&l.d<7000&&x>4&&x+W<w-4&&l.y>top&&l.y<bot&&!done.some(o=>x<o[0]+o[2]+6&&x+W+6>o[0]&&Math.abs(l.y-o[1])<26);l.e[0].style.visibility=ok?'visible':'hidden';if(ok){done.push([x,l.y,W]);l.e[0].style.transform=`translate(${x}px,${l.y}px)`}}}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;
+/* lift the picture clear of the control panel */
+const ph=document.body.classList.contains('bare')?0:Math.min($('pane').offsetHeight,innerHeight*.45);cam.setViewOffset(innerWidth,innerHeight,0,ph*.42,innerWidth,innerHeight);cam.updateProjectionMatrix()}
+function draw(n){if(fly){let t=Math.min(1,(n-fly.s)/1900);const k=t*t*(3-2*t);cam.position.lerpVectors(fly.p0,fly.p,k);ctl.target.lerpVectors(fly.t0,fly.t,k);if(t===1)fly=null}
+if(mix){const t=Math.min(1,(n-mix.s)/1100);light(P[mix.a],P[mix.b],t);if(t===1)mix=null}
+ctl.update();if(cam.position.y<14)cam.position.y=14;ctl.target.y=Math.max(0,Math.min(400,ctl.target.y));if(!fly&&lastT.distanceTo(ctl.target)>350)shade();
+const d=cam.position.y+cam.position.distanceTo(ctl.target)*.05,nr=Math.max(2,Math.min(60,d*.08));if(Math.abs(nr-cam.near)>.5){cam.near=nr;cam.updateProjectionMatrix()}
+sky.position.copy(cam.position);if(!still)U.time.value=n/1000%3600;R.render(S,cam);place()}
+let run=true;function loop(n){if(run)draw(n);requestAnimationFrame(loop)}
+ctl.addEventListener('start',()=>{fly=null});
+$('city').onclick=e=>{const c=e.target.id==='c-ny'?'ny':e.target.id==='c-chi'?'chi':0;if(!c||c===city)return;city=c;vi=0;tell('city',{c:KEY[c]});$('wait').hidden=false;setTimeout(()=>{show();size();go(0,true);$('wait').hidden=true},40)};
+$('views').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.id.slice(2))};
+$('time').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=+b.id.slice(2);[0,1,2].forEach(i=>$('t-'+i).setAttribute('aria-pressed',i===n));mix={a:tod,b:n,s:performance.now()-(still?2000:0)};tod=n};
+$('unb').onclick=()=>{unbuilt=!unbuilt;$('unb').textContent=unbuilt?'Hide never-built':'Show never-built';$('unb').setAttribute('aria-pressed',unbuilt);for(const k in built)if(built[k]){drop(built[k]);built[k]=null}show()};
+$('lab').onclick=()=>{labels=!labels;$('lab').textContent=labels?'Hide labels':'Show labels';$('lab').setAttribute('aria-pressed',labels)};
+$('hide').onclick=()=>{const b=document.body.classList.toggle('bare');$('hide').textContent=b?'Show controls':'Hide controls';size()};
+let tm;for(const i of['s-b','s-h'])$(i).oninput=()=>{capB=+$('s-b').value;capH=+$('s-h').value;notes();clearTimeout(tm);tm=setTimeout(()=>{drop(built.chi);built.chi=null;show()},160)};
+addEventListener('resize',size);
+/* leaving: the button, Escape, or zooming out past the edge of the city */
+if(EMB){let acc=0,p0=0;const leave=()=>tell('back'),edge=()=>!fly&&cam.position.distanceTo(ctl.target)>ctl.maxDistance*.985,
+gap=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY),el=R.domElement;
+$('back').onclick=leave;addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+el.addEventListener('wheel',e=>{if(e.deltaY>0&&edge()){acc+=Math.min(120,e.deltaY);if(acc>420)leave()}else acc=0},{passive:true});
+el.addEventListener('touchmove',e=>{if(e.touches.length!==2)return;if(p0&&gap(e)<p0*.72){p0=0;leave()}},{passive:true});
+/* only a pinch that starts at the edge leaves, so one big pinch never throws you out */
+el.addEventListener('touchstart',e=>{p0=e.touches.length===2&&edge()?gap(e):0},{passive:true});
+el.addEventListener('touchend',()=>{p0=0},{passive:true})}
+window.city={still(c,i,t,w,h){run=false;fly=mix=null;city=c;tod=t;vi=i;show();cam.aspect=w/h;go(i,true);cam.clearViewOffset();cam.aspect=w/h;cam.updateProjectionMatrix();R.setPixelRatio(1);R.setSize(w,h,false);U.time.value=12;ctl.update();const d=cam.position.y+cam.position.distanceTo(ctl.target)*.05;cam.near=Math.max(2,Math.min(60,d*.08));cam.updateProjectionMatrix();sky.position.copy(cam.position);shade();R.render(S,cam);return R.domElement.toDataURL('image/jpeg',.93)},stop(){run=false},one(){draw(performance.now())},info:()=>R.info.render};
+setTimeout(()=>{show();size();go(0,true);$('wait').hidden=true;requestAnimationFrame(n=>{loop(n);tell('up')})},30);
+}
+</script></body></html>

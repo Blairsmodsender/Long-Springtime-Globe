@@ -2,13 +2,14 @@
 
 An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and sixteen other worlds, from the Moon and Mars to Europa, Titan and Iapetus.
 
-**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 11 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
+**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 12 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
 
 **[Open the atlas of computing](https://blairsmodsender.github.io/Long-Springtime-Globe/computing/)**: how this world finished Babbage's Engine and opened its internet in 1969, with an entry for each of 26 inventions.
 
 ## What you can do
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
+- Zoom right into **New York** or **Chicago** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
 - Tap **History** at the bottom for the story of the whole world, or **Alien life** to see which other worlds are living ones.
@@ -20,6 +21,8 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 ## Open straight on a world
 
 Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
+
+Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york) and [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago).
 
 You can also link to a country's history, such as [Italy](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-ITA) or [Bharat](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-BHA).
 
@@ -34,6 +37,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - The other IPV Yeong pictures: Blair, made in Kerbal Space Program
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
 - Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
+- 3D cities drawn with [three.js](https://threejs.org) (MIT license)
 - Globe built with Claude from Blair's maps and lore
 
 The station and ship art belongs to its artists. Please ask them before reusing it.
