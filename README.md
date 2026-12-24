@@ -37,6 +37,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - The other IPV Yeong pictures: Blair, made in Kerbal Space Program
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
 - Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
+- Frankfurt's street plan: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)
 - Globe built with Claude from Blair's maps and lore
 
