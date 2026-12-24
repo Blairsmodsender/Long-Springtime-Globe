@@ -9,7 +9,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 ## What you can do
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
-- Zoom right into **New York** or **Chicago** to enter the city in 3D, then zoom out to return to the globe.
+- Zoom right into **New York**, **Chicago** or **Frankfurt** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
 - Tap **History** at the bottom for the story of the whole world, or **Alien life** to see which other worlds are living ones.
@@ -22,7 +22,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
 
-Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york) and [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago).
+Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago) and [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt).
 
 You can also link to a country's history, such as [Italy](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-ITA) or [Bharat](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-BHA).
 
