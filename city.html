@@ -385,11 +385,34 @@ const RAIL=[[-1430,390],[-3700,460]];
 /* ---- the Reichstag, on the land the old western stations left free in 1888 ---- */
 {const[x,z]=FL(50.1088,8.6697),a=-.4993,k='#d6c8aa',P=(u,v)=>at(x,z,a,u,v),bx=(u,v,w,d,y0,y1,c=k,st=4,o)=>{const p=P(u,v);prism(rect(p[0],p[1],w,d,a),y0,y1,c,st,o)};G.push([x,z,112],[...P(-160,0),100],[...P(-250,0),62]);
 bx(-175,0,190,150,4.6,5.4,GRASS,0);bx(-175,0,190,12,5.4,5.7,PAVE,0);bx(-62,0,34,150,4.6,5.6,PAVE,0);
-bx(0,0,97,137,4,9,'#c2b394',0);bx(0,0,88,126,9,27,k,4);bx(0,0,92,130,27,29.5,'#e6dcc4',0);bx(0,0,82,118,29.5,33,k,0);
+if(unbuilt){
+/* Ludwig Bohnstedt's design, measured off the scale bar on his 1882 elevation. u = depth (front at -u), v = width */
+const W=131,Q=98,F=-Q/2,lt='#e9dfc8',dk='#6b6258',cu='#7f9c90';
+bx(0,0,Q+2,W+2,4,5.2,'#c2b394',0);bx(3,0,Q-6,W,5.2,10.4,k,1);bx(4,0,Q-14,W-2,10.4,20.6,k,4);bx(0,0,Q+.8,W+.8,10,10.6,lt,0);
+for(const S of[-1,1]){/* front loggias: eleven columns before a shaded wall */
+bx(F+2.5,S*32.5,5,40,5.2,10.4,k,1);bx(F+4.6,S*32.5,1,39.6,10.4,18.6,'#a5967c',1);for(let i=0;i<11;i++){const q=P(F+1.4,S*(14.6+i*3.55));prism(ngon(q[0],q[1],.62,8),10.6,18.4,'#f1e9d6');const t=P(F+1.2,S*(14.6+i*3.55));prism(ngon(t[0],t[1],.42,5),22.4,24,lt)}
+bx(F+3.6,S*32.5,7.4,40.4,18.4,20.8,lt,0);bx(F+3.6,S*32.5,8.2,40.6,20.8,21.4,lt,0);bx(F+1.2,S*32.5,.7,40,21.4,22.4,k,0);
+/* side fronts */
+for(let i=0;i<15;i++){const q=P(-28+i*4,S*(W/2+.5));prism(ngon(q[0],q[1],.6,6),10.6,18.4,'#f1e9d6')}bx(0,S*(W/2-.6),60,3.4,18.4,20.8,lt,0);bx(0,S*(W/2+.4),62,1.8,5.2,10.4,k,1);
+for(const E of[-1,1]){/* four corner pavilions with little domes */
+const u=E*(Q/2-5.4),v=S*(W/2-5.6);bx(u,v,12.4,12.4,5.2,20.8,k,1);bx(u,v,13.6,13.6,20.4,21.4,lt,0);bx(u,v,11.6,11.6,21.4,23,k,0);const q=P(u,v);dome(q[0],q[1],4.7,23,3.6,cu,16,.12);spire(q[0],q[1],.4,26.5,30,'#d9b65a');for(const a of[-1,1])for(const b of[-1,1]){const t=P(u+a*5.2,v+b*5.2);prism(ngon(t[0],t[1],.5,5),23,25.6,'#d8ceb8')}}}
+/* the great portal */
+const pu=F-1;for(const S of[-1,1]){bx(pu+8,S*8.7,20,7.4,5.2,29,k,0);for(const b of[6.4,8.1,9.9,11.6]){const q=P(pu-2.5,S*b);prism(ngon(q[0],q[1],.6,8),10.6,20.4,'#f1e9d6')}bx(pu-2.4,S*9,1.9,7.8,5.2,10.6,k,0);bx(pu-2.4,S*9,2.2,8,20.4,21.6,lt,0);bx(pu-2.2,S*9,.6,3,23.4,26.4,'#c2b394',0)}
+bx(pu+12,0,12,10,5.2,29,dk,0);{const A=(m)=>{const o=[];for(let i=0;i<m;i++){const a=i*Math.PI/m,b=(i+1)*Math.PI/m,c=t=>-5*Math.cos(t),h=t=>21.2+5*Math.sin(t),q=[[-2,c(a)],[-2,c(b)],[8,c(b)],[8,c(a)]].map(e=>P(pu+e[0],e[1]));prism(q,0,29,k,0,{b:[h(a),h(b),h(b),h(a)]});const V=[a,b,b,a].map((t,n)=>[q[n][0],h(t)-.02,q[n][1]]),dn=[0,-1,0];face(V[0],V[1],V[2],dn,'#cfc0a0',0);face(V[0],V[2],V[3],dn,'#cfc0a0',0)}};A(12)}
+bx(pu+8,0,21.6,25.6,29,30.4,lt,0);bx(pu+8,0,19.6,23.6,30.4,32,k,0);bx(pu,0,4,8.4,32,33.6,lt,0);
+for(let i=0;i<7;i++)bx(pu-3+i*1.3,0,1.4,9.4,4,5+i*.8,'#dcd2ba',0);
+/* quadriga */
+{const b='#5b6b58';for(let i=0;i<4;i++){const v=-2.7+i*1.8;bx(pu-.6,v,2.5,.7,35,36.3,b,0);bx(pu-1.9,v,.7,.5,36,37.9,b,0);bx(pu-2.4,v,1,.4,37.4,38,b,0);for(const e of[-1.5,.4])bx(pu+e,v,.3,.5,33.6,35.1,b,0)}bx(pu+2,0,1.8,2.2,33.8,35.6,b,0);const q=P(pu+2,0);prism(ngon(q[0],q[1],.65,7),35.6,38.8,b);dome(q[0],q[1],.45,38.8,.7,b,6)}
+/* square drum and the ribbed dome over the chamber */
+bx(-6,0,38,36.4,20.6,31,k,4);bx(-6,0,40,38.4,31,32.2,lt,0);bx(-6,0,36.4,34.8,32.2,35,k,0);{const q=P(-6,0);prism(ngon(q[0],q[1],17,32),35,36,lt);prism(ngon(q[0],q[1],16.3,32),36,37,'#c9cfc4');dome(q[0],q[1],15.7,37,9.6,cu,32,.24);for(let i=0;i<16;i++){const a=i*Math.PI/8;for(let m=0;m<6;m++){const e=m*.225,f=e+.225,R=t=>15.9*Math.cos(t),H=t=>37+9.75*Math.sin(t),w=.3,c=Math.cos(a),d=Math.sin(a);prism([[q[0]+R(e)*c-w*d,q[1]+R(e)*d+w*c],[q[0]+R(f)*c-w*d,q[1]+R(f)*d+w*c],[q[0]+R(f)*c+w*d,q[1]+R(f)*d-w*c],[q[0]+R(e)*c+w*d,q[1]+R(e)*d-w*c]],0,0,'#a9bdb2',0,{y2:[H(e),H(f),H(f),H(e)],b:[H(e)-.7,H(f)-.7,H(f)-.7,H(e)-.7]})}}prism(ngon(q[0],q[1],4.4,24),46,47.4,'#d9b65a');spire(q[0],q[1],1,47.4,53,'#d9b65a')}
+bx(24,0,40,60,20.6,24,k,0);bx(24,0,36,56,24,25,'#6d7a78',0);
+/* the two fountains from his drawings, and flags */
+for(const S of[-1,1]){const q=P(-100,S*38);prism(ngon(q[0],q[1],11,24),4.6,6,'#cfc5af');prism(ngon(q[0],q[1],10,24),6,6.2,'#8fb3c2');prism(ngon(q[0],q[1],1.2,8),6,10,'#6d6455');prism(ngon(q[0],q[1],1,10),9.4,10.4,'#6d6455',0,{pts2:ngon(q[0],q[1],4,10)});prism(ngon(q[0],q[1],.7,6),10.4,17,'#f4f8fa',0,{top:.1});for(let i=0;i<8;i++){const a=i*.785,X=t=>q[0]+(3.6+t*4.4)*Math.cos(a),Z=t=>q[1]+(3.6+t*4.4)*Math.sin(a),h=t=>10.4+2.4*t-6.6*t*t;for(let m=0;m<4;m++){const e=m/4,f=e+.25,w=.14;prism([[X(e)-w,Z(e)-w],[X(f)-w,Z(f)-w],[X(f)+w,Z(f)+w],[X(e)+w,Z(e)+w]],0,0,'#f4f8fa',0,{y2:[h(e),h(f),h(f),h(e)],b:[h(e)-.3,h(f)-.3,h(f)-.3,h(e)-.3]})}}const g=P(-72,S*60);flag(g[0],4.6,g[1])}
+}else{bx(0,0,97,137,4,9,'#c2b394',0);bx(0,0,88,126,9,27,k,4);bx(0,0,92,130,27,29.5,'#e6dcc4',0);bx(0,0,82,118,29.5,33,k,0);
 for(const i of[-1,1])for(const j of[-1,1]){bx(i*38,j*57,19,19,9,40,k,4);bx(i*38,j*57,21,21,40,42,'#e6dcc4',0);bx(i*38,j*57,14,14,42,46,k,0);const p=P(i*38,j*57);flag(p[0],46,p[1])}
 for(let i=0;i<6;i++){const p=P(-52,-17+i*6.8);prism(ngon(p[0],p[1],1.5,8),9,25,'#eee6d2')}bx(-49,0,9,42,25,28,'#e6dcc4',0);{const p=P(-49,0);roof(p[0],p[1],42,9,a+1.5708,28,8,'#e6dcc4','#e6dcc4')}for(let i=0;i<5;i++)bx(-58-i*2.2,0,2.4,40,4,9-i,'#d9ceb6',0);
-bx(0,0,40,40,33,40,k,4);for(let i=0;i<6;i++){const A=i/6*1.35,E=(i+1)/6*1.35;bx(0,0,37*Math.cos(A),37*Math.cos(A),40+25*Math.sin(A),40+25*Math.sin(E),'#9db9bd',2,{pts2:rect(x,z,37*Math.cos(E),37*Math.cos(E),a)})}prism(ngon(x,z,4,8),64,72,'#d9b65a');dome(x,z,4,72,3,'#d9b65a',8);spire(x,z,.6,75,79,'#d9b65a');
-for(const s of[-1,1])for(let i=0;i<9;i++){const p=P(-258+i*20,s*66);tree(p[0],p[1],1)}lab('Reichstag, the imperial parliament',x,82,z);
+bx(0,0,40,40,33,40,k,4);for(let i=0;i<6;i++){const A=i/6*1.35,E=(i+1)/6*1.35;bx(0,0,37*Math.cos(A),37*Math.cos(A),40+25*Math.sin(A),40+25*Math.sin(E),'#9db9bd',2,{pts2:rect(x,z,37*Math.cos(E),37*Math.cos(E),a)})}prism(ngon(x,z,4,8),64,72,'#d9b65a');dome(x,z,4,72,3,'#d9b65a',8);spire(x,z,.6,75,79,'#d9b65a');}
+for(const s of[-1,1])for(let i=0;i<9;i++){const p=P(-258+i*20,s*66);tree(p[0],p[1],1)}lab(unbuilt?'Reichstag, designed by Ludwig Bohnstedt':'Reichstag, designed by Paul Wallot',x,unbuilt?58:82,z);
 /* ministries closing the square */
 for(const s of[-1,1])for(let i=0;i<3;i++){const p=P(-235+i*92,s*112);blk(p[0],p[1],82,54,a,23,'#d8cdb6');G.push([p[0],p[1],48])}}
 /* ---- old town ---- */
@@ -437,11 +460,25 @@ const HX=-3470,HZ=60,hr=(x,z)=>Math.abs(x-HX)<360&&Math.abs(z-HZ)<258;prism(rect
 HELLER[0].forEach(p=>prism(p.map(a=>[a[0]+HX,a[1]+HZ]),4,14.5,'#f3f0e8',1,{roof:'#cfccc3'}));HELLER[1].forEach(p=>prism(p.map(a=>[a[0]+HX,a[1]+HZ]),4,16,pick(['#d9cbb2','#cdbca0','#c8a88c']),1,{roof:'#8a6a5c'}));
 for(let i=0;i<620;i++){const u=rr(-340,340),v=rr(-240,240),p=HELLER[0].concat(HELLER[1]);if(!p.some(P=>inP(u,v,P)||inP(u+6,v,P)||inP(u-6,v,P)))tree(HX+u,HZ+v,.62)}lab('Hellerhof (Mart Stam)',HX+40,34,HZ+20);
 const EST=[];const est=(la,lo,r)=>{const p=FL(la,lo);EST.push([p[0],p[1],r]);return p};
-/* Romerstadt: terraces curving along the Nidda, on a bastion wall */
-q=est(50.1532,8.6290,620);{const[x,z]=q;prism(ngon(x,z,600,24),4,4.9,'#93a56a');const cx=x-300,cz=z-1150;for(let r=900;r<=1420;r+=74)for(let a=.62;a<1.86;a+=.062){if(Math.abs(a-1.02)<.03||Math.abs(a-1.42)<.03)continue;const X=cx+r*Math.cos(a),Z=cz+r*Math.sin(a);flat(X,Z,r*.0605,9,a+1.5708,r>1380||r<930?12:7.5,(r/74|0)%3?'#f3f0e8':'#c98a72');const t=r+30;if(rnd()<.85)tree(cx+t*Math.cos(a),cz+t*Math.sin(a),.6)}for(let a=.62;a<1.86;a+=.05){const X=cx+1468*Math.cos(a),Z=cz+1468*Math.sin(a);prism(rect(X,Z,75,5,a+1.5708),4,8,'#cfc8b6')}for(let i=0;i<380;i++){const t=rr(870,1530),a=rr(.6,1.88),m=(t-900)%74;if(t<1440&&(m<9||m>65))continue;tree(cx+t*Math.cos(a),cz+t*Math.sin(a),t>1475?1.2:.6)}
-{const N=[],M=[];for(let a=.4;a<2.1;a+=.03){const r=1572+Math.sin(a*7)*22,c=Math.cos(a),d=Math.sin(a);N.push([cx+(r-11)*c,cz+(r-11)*d]);M.push([cx+(r+11)*c,cz+(r+11)*d])}prism([...N,...M.reverse()],4.9,5.3,'#6f9db3')}lab('Römerstadt (Ernst May)',cx+1150*Math.cos(1.22),32,cz+1150*Math.sin(1.22))}
-const rows=(la,lo,W,D,a,pit,len,h,n,k)=>{const[x,z]=est(la,lo,Math.max(W,D)*.62);prism(rect(x,z,W+50,D+50,a),4,4.9,'#93a56a');for(let u=-W/2;u<=W/2;u+=pit)for(let v=-D/2+len/2;v<=D/2;v+=len+16){const p=at(x,z,a,u,v);flat(p[0],p[1],9,len,a,h,k&&rnd()<.4?k:0);for(let t=-len/2+6;t<len/2;t+=17)if(rnd()<.7){const g=at(x,z,a,u+pit/2,v+t);tree(g[0],g[1],.55)}}if(n)lab(n,x,h+18,z)};
-rows(50.1392,8.6075,520,420,.18,31,120,8,'Westhausen');rows(50.1480,8.6120,640,460,-.35,36,70,8,'Praunheim','#d8a38a');rows(50.1290,8.7178,420,520,-.5,46,84,13,'Bornheimer Hang','#d9b7a0');rows(50.1275,8.7345,420,380,.4,42,76,9,'Riederwald');rows(50.0905,8.6715,520,300,.78,38,92,12,'Heimatsiedlung','#c97a62');
+/* Romerstadt: S-shaped Hadrianstrasse between a western part of straight streets and an eastern part of curved ones, on a bastioned terrace above the Nidda */
+q=est(50.1532,8.6290,820);{const[x,z]=q,A=-.2,P=(u,v)=>at(x,z,A,u,v),OC=['#dcbf83','#d3b071','#e2c998'],SI='#b8694b',WH='#f3f0e8';
+const oval=[];for(let i=0;i<40;i++){const a=i*.15708;oval.push(P(800*Math.cos(a),20+340*Math.sin(a)))}prism(oval,4,4.8,'#93a56a');
+const arc=(u,v)=>v+70-150*Math.pow((u-400)/370,2),S=v=>42*Math.sin((v+60)/68);
+/* a terrace row drawn as short pieces so that it can bend; a footpath every fifth piece */
+const row=(u0,u1,f,d,h,k)=>{let n=0;for(let u=u0;u<u1;u+=20){if(++n%6===0)continue;const a=P(u,f(u)),b=P(u+20.3,f(u+20.3)),an=Math.atan2(b[1]-a[1],b[0]-a[0]);flat((a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(b[0]-a[0],b[1]-a[1]),d,an,h,k)}};
+for(let i=0;i<7;i++){const v=-225+i*50,k=i%3===1?SI:OC[i%3];row(-735+i*8,S(v)-46,()=>v,8.5,i===6?12:7,i===6?WH:k);row(S(v)+50,735-i*10,u=>arc(u,v),8.5,i===6?12:7,i===6?WH:k);
+for(let u=-720;u<730;u+=13){if(Math.abs(u-S(v))<55)continue;if(rnd()<.6){const t=P(u,(u<0?v:arc(u,v))+rr(15,30));tree(t[0],t[1],.5)}}}
+/* four-storey blocks lining Hadrianstrasse, rounded like a ship at the ends */
+for(const o of[-24,24]){for(let v=-235;v<95;v+=14){const a=P(S(v)+o,v),b=P(S(v+14.4)+o,v+14.4),an=Math.atan2(b[1]-a[1],b[0]-a[0]);flat((a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(b[0]-a[0],b[1]-a[1]),11,an,13,WH)}for(const v of[-235,95]){const p=P(S(v)+o,v);prism(ngon(p[0],p[1],5.5,14),4,17,WH,1,{roof:'#c9c6bd'})}}
+/* retaining wall and its bastions */
+const wv=u=>u<0?112:arc(u,75)+37;for(let u=-740;u<740;u+=20){const a=P(u,wv(u)),b=P(u+20.4,wv(u+20.4)),an=Math.atan2(b[1]-a[1],b[0]-a[0]);prism(rect((a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(b[0]-a[0],b[1]-a[1]),3,an),4,8,'#d5cfbf')}
+for(const u of[-690,-520,-350,-180,130,300,470,640]){const p=P(u,wv(u)+6);prism(ngon(p[0],p[1],11,18),4,8.6,'#d5cfbf');for(let i=0;i<4;i++)tree(p[0]+7*Math.cos(i*1.57),p[1]+7*Math.sin(i*1.57),.55)}
+/* allotment gardens below, then the river */
+for(let u=-735;u<735;u+=17)for(const o of[16,31]){const p=P(u,wv(u)+o);prism(rect(p[0],p[1],15.5,13,A),4.8,5.1,pick(['#7f9a4a','#8fa552','#a3a45a','#6f8d45','#b09a62']));if(rnd()<.4){const t=P(u+4,wv(u)+o+3);box(t[0],t[1],3.4,3,5,7.4,pick(['#8a6a4c','#a98a5e','#6d7a5c']),0,{a:A})}}
+const N=[],M2=[];for(let u=-1000;u<=1000;u+=25){const v=218+Math.sin(u*.0085)*26;N.push(P(u,v-10));M2.push(P(u,v+10));for(const o of[-19,19])if(rnd()<.55){const t=P(u+rr(-9,9),v+o+rr(-3,3));tree(t[0],t[1],1.1)}}prism([...N,...M2.reverse()],4.9,5.3,'#6f9db3');
+{const p=P(330,20);lab('Römerstadt (Ernst May)',p[0],34,p[1])}}
+const rows=(la,lo,W,D,a,pit,len,h,n,k)=>{const[x,z]=est(la,lo,Math.max(W,D)*.62);prism(rect(x,z,W+50,D+50,a),4,4.9,'#93a56a');for(let u=-W/2;u<=W/2;u+=pit)for(let v=-D/2+len/2;v<=D/2;v+=len+16){const p=at(x,z,a,u,v);flat(p[0],p[1],9,len,a,h,Array.isArray(k)?pick(k):k&&rnd()<.4?k:0);for(let t=-len/2+6;t<len/2;t+=17)if(rnd()<.7){const g=at(x,z,a,u+pit/2,v+t);tree(g[0],g[1],.55)}}if(n)lab(n,x,h+18,z)};
+rows(50.1392,8.6075,520,420,.18,31,120,8,'Westhausen');rows(50.1465,8.6080,1000,250,-.42,34,66,7.5,'Praunheim',['#b5533c','#dcae52','#5f82a6','#f3f0e8','#c96f4e']);rows(50.1290,8.7178,420,520,-.5,46,84,13,'Bornheimer Hang','#d9b7a0');rows(50.1275,8.7345,420,380,.4,42,76,9,'Riederwald');rows(50.0905,8.6715,520,300,.78,38,92,12,'Heimatsiedlung','#c97a62');rows(50.0880,8.6825,440,260,.1,36,104,9,'Riedhof-West');
 /* Bruchfeldstrasse, the zigzag houses */
 q=est(50.0880,8.6500,230);{const[x,z]=q;prism(rect(x,z,360,230,.3),4,4.9,'#93a56a');for(const s of[-1,1])for(let i=0;i<13;i++){const p=at(x,z,.3,-150+i*25,s*52);flat(p[0],p[1],20,17,.3+.62*s,12.5,i%2?'#f3f0e8':'#e2c9a8')}for(const s of[-1,1]){const p=at(x,z,.3,s*172,0);flat(p[0],p[1],12,120,.3,14)}for(let i=0;i<30;i++){const p=at(x,z,.3,rr(-140,140),rr(-28,28));tree(p[0],p[1],.7)}lab('Zigzag houses, Bruchfeldstrasse',x,36,z)}
 if(unbuilt)rows(50.0800,8.6060,1150,820,.52,40,130,10,'Goldstein, as Ernst May planned it');
@@ -465,10 +502,10 @@ for(let i=0;i<(phone?1700:3000);i++){const x=rr(-3600,3200),z=rr(2500,5600);if(o
 return finish()}
 /* ---------- app ---------- */
 const V={ny:[['From the harbor',[-560,95,6500],[190,205,4400]],['Twin Towers',[-1150,330,5350],[-60,215,4580]],['Brooklyn Bridge',[1960,70,4440],[500,150,4590]],['Battery Bridge',[250,900,9050],[600,0,5750]],['Madison Square',[-500,150,800],[215,205,690]],['Midtown',[1350,430,330],[180,130,-900]],['Up the island',[-300,900,6700],[60,60,2400]],['From Central Park',[-330,240,-4100],[60,150,-900]]],
-fra:[['Old town from the river',[560,105,390],[-330,72,-60]],['Reichstag',[-1235,62,352],[-880,52,186]],['Römerberg',[120,85,150],[-20,14,-20]],['Banks and ramparts',[-120,300,560],[-760,95,-230]],['Hellerhof',[-3180,330,620],[-3480,0,40]],['Römerstadt',[-3650,240,-4080],[-3880,0,-4790]],['Whole city',[700,1500,3100],[-800,0,-400]]],
+fra:[['Old town from the river',[560,105,390],[-330,72,-60]],['Reichstag',[-1016,20,318],[-893,25,203]],['Römerberg',[120,85,150],[-20,14,-20]],['Banks and ramparts',[-120,300,560],[-760,95,-230]],['Hellerhof',[-3180,330,620],[-3480,0,40]],['Römerstadt',[-3560,235,-4090],[-3800,0,-4740]],['Whole city',[700,1500,3100],[-800,0,-400]]],
 chi:[['From the lake',[2350,330,1250],[-650,185,250]],['Down Congress axis',[820,260,600],[-1700,70,600]],['The height line',[-420,520,2350],[-840,90,200]],['Spire and river',[-150,330,-1500],[-880,240,-300]],['Civic Center',[-1390,400,1190],[-1860,70,600]],['From the river mouth',[1250,170,-1250],[-750,120,100]],['The whole plan',[2100,2500,2300],[-350,0,560]]]};
 const NOTE={ny:()=>unbuilt?'Manhattan in 2008 with the original World Trade Center, plus three designs our world never finished: Metropolitan Life North, the NYSE Tower and the Brooklyn-Battery Bridge.':'Manhattan in 2008 with the original World Trade Center. Major landmarks are placed and sized from life; the blocks between them are generated.',
-fra:()=>'The capital of the German Empire. With no bombing in 1944, the medieval old town and the Paulskirche still stand. Hellerhof is traced from its site plan; ordinary streets are generated.'+(unbuilt?' Never built in our world: the Millennium Tower and Ernst May\'s Goldstein.':''),
+fra:()=>'The capital of the German Empire. With no bombing in 1944, the medieval old town and the Paulskirche still stand. Hellerhof is traced from its site plan; ordinary streets are generated.'+(unbuilt?' Never built in our world: Ludwig Bohnstedt\'s Reichstag, the Millennium Tower and Ernst May\'s Goldstein.':''),
 chi:()=>`Counting ${capB} blocks inland from Michigan Avenue puts the line at ${['','','State Street','Dearborn Street','Clark Street','LaSalle Street','Wells Street','Franklin Street'][capB]||'the river and beyond'}. ${capB<=7?'The Sears Tower site falls outside it, so it can still be built.':'The Sears Tower site is now inside the limit, so it is gone.'}${unbuilt&&capB>5?' 7 South Wells is inside it too.':''}`};
 const CITIES={ny:['New York',buildNY,[-.82,.57]],chi:['Chicago',buildCHI,[.8,.6]],fra:['Frankfurt',buildFRA,[-.55,.83]]};
 const built={};/* opened from the globe: the frame's name says so and names the city */
