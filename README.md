@@ -9,6 +9,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 ## What you can do
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
+- Browse everything from the **Planets**, **Countries** and **Cities** pages. They have links too: [#planets](https://blairsmodsender.github.io/Long-Springtime-Globe/#planets), [#countries](https://blairsmodsender.github.io/Long-Springtime-Globe/#countries) and [#cities](https://blairsmodsender.github.io/Long-Springtime-Globe/#cities).
 - Zoom right into **New York**, **Chicago**, **Frankfurt** or **Tokyo** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
