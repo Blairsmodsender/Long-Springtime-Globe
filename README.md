@@ -9,7 +9,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 ## What you can do
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
-- Zoom right into **New York**, **Chicago** or **Frankfurt** to enter the city in 3D, then zoom out to return to the globe.
+- Zoom right into **New York**, **Chicago**, **Frankfurt** or **Tokyo** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
 - Tap **History** at the bottom for the story of the whole world, or **Alien life** to see which other worlds are living ones.
@@ -22,7 +22,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
 
-Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago) and [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt).
+Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago), [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt) and [#tokyo](https://blairsmodsender.github.io/Long-Springtime-Globe/#tokyo).
 
 You can also link to a country's history, such as [Italy](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-ITA) or [Bharat](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-BHA).
 
@@ -37,7 +37,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - The other IPV Yeong pictures: Blair, made in Kerbal Space Program
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
 - Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
-- Frankfurt's street plan: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
+- Street plans of Frankfurt and Tokyo: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js` and `three/tokyo-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
 - Frankfurt's inner city: traced from the Meyers Konversations-Lexikon city map (6th edition, about 1905) and August Ravenstein's General-Plan, supplied by Blair
 - Römerstadt, Praunheim and Westhausen: traced and simplified from plans by Manlio Michieletto in *Urban Planning* 4(3), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)

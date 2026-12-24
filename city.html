@@ -29,7 +29,7 @@ h1{font:400 clamp(26px,5vw,40px)/1.05 Marcellus,Georgia,serif;margin:0;backgroun
 </style>
 <div id="view"></div><div id="labels"></div>
 <div id="head"><button id="back" hidden>‹ Back to globe</button><h1 id="title">New York, 2008</h1>
-<div class="seg" id="city"><button id="c-ny" aria-pressed="true">New York</button><button id="c-chi" aria-pressed="false">Chicago</button><button id="c-fra" aria-pressed="false">Frankfurt</button></div></div>
+<div class="seg" id="city"><button id="c-ny" aria-pressed="true">New York</button><button id="c-chi" aria-pressed="false">Chicago</button><button id="c-fra" aria-pressed="false">Frankfurt</button><button id="c-tyo" aria-pressed="false">Tokyo</button></div></div>
 <p id="wait">Raising the city…</p>
 <style>
 #pane{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(760px,calc(100% - 24px));background:var(--pane);border-radius:6px;padding:10px 12px 12px}
@@ -50,6 +50,7 @@ body.bare #pane{width:auto;padding:3px}
 <label for="s-h">Height limit: <b id="o-h"></b><input id="s-h" type="range" min="130" max="400" step="10" value="260"></label></div>
 <p id="note"></p></div><div class="row"><button id="hide">Hide controls</button><button id="lab" aria-pressed="true">Hide labels</button></div></div>
 <script src="three/frankfurt-plan.js"></script>
+<script src="three/tokyo-plan.js"></script>
 <script src="three/three.min.js"></script>
 <script src="three/OrbitControls.js"></script>
 <script>
@@ -511,16 +512,127 @@ for(let i=0;i<(phone?70:150);i++){const x=rr(-6600,-4300),z=rr(-5300,-1500);if(M
 prism([[-7500,4400],[5200,3300],[8200,9500],[-9500,9500]],4,4.3,'#4f6b3c');for(let i=0;i<M.tw.length;i+=phone?4:2)tree(M.tw[i],M.tw[i+1],rr(2.1,3.2));for(let i=0;i<(phone?300:800);i++)tree(rr(-6000,5600),rr(4700,7400),rr(2.4,3.6))
 B.low=1;
 return finish()}
+/* ---------- Tokyo ---------- origin = palace plaza, +x east, +z south, metres */
+const TL=(la,lo)=>[(lo-139.762)*90432,-(la-35.68)*111330];
+function buildTYO(){B=newB();seed=1912;
+const M=window.TYO_PLAN,pp=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o},G=[],keep=(la,lo,r)=>{const q=TL(la,lo);G.push([q[0],q[1],r]);return q};let q;
+const at=(x,z,a,u,v)=>[x+u*Math.cos(a)-v*Math.sin(a),z+u*Math.sin(a)+v*Math.cos(a)];
+const face=(a,b,c,o,k,st)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],n=(uy*vz-uz*vy)*o[0]+(uz*vx-ux*vz)*o[1]+(ux*vy-uy*vx)*o[2];if(n<0)[b,c]=[c,b];tri(a,b,c,C(k),[0,0],[0,0],[0,0],st,.5)};
+/* gabled roof, ridge along local v */
+const roof=(x,z,w,d,a,y,h,k,wall)=>{const p=(u,v,Y)=>{const q=at(x,z,a,u,v);return[q[0],Y,q[1]]},c=Math.cos(a),s=Math.sin(a),e=w/2,r0=p(0,-d/2,y+h),r1=p(0,d/2,y+h);for(const i of[-1,1]){const A=p(i*e,-d/2,y),D=p(i*e,d/2,y);face(A,D,r0,[i*c,.5,i*s],k,0);face(D,r1,r0,[i*c,.5,i*s],k,0)}for(const j of[-1,1])face(p(-e,j*d/2,y),p(e,j*d/2,y),j<0?r0:r1,[-s*j,0,c*j],wall,0)};
+const LAND='#8c8a86',TILE=['#4a4f55','#565b60','#5f6468','#43484f','#6a6c6c'],WOOD=['#8a6a4c','#a5876a','#7a5c44','#c9b698','#d8cbb2','#96775a'],MOD=['#cbc3b2','#b9b3a6','#d9d2c2','#a8a194','#c4b196','#a88e78','#cfc4ae','#aab2b4','#b8795f','#d2bd98','#8f9698','#dcd7cb'];
+for(const p of M.land)prism(pp(p),-6,4,LAND,6);for(const p of M.park)prism(pp(p),4,4.5,pick(['#7f9a58','#76934f','#88a15e']));
+/* hipped temple roof with a flare: skirt, slope, gable cap */
+const hip=(x,z,w,d,a,y,h,k)=>{prism(rect(x,z,w,d,a),y,y+h*.22,k,0,{pts2:rect(x,z,w*.8,d*.8,a)});prism(rect(x,z,w*.8,d*.8,a),y+h*.22,y+h*.62,k,0,{pts2:rect(x,z,w*.42,d*.42,a)});roof(x,z,d*.42,w*.62,a+1.5708,y+h*.62,h*.38,k,'#d9cdb0')};
+const hall=(x,z,w,d,a,h,rh,wall,k='#4d5256')=>{prism(rect(x,z,w*1.02,d*1.05,a),4,5.6,'#bdb6a6');prism(rect(x,z,w*.78,d*.78,a),5.6,h,wall,1);hip(x,z,w*1.08,d*1.12,a,h-.6,rh,k)};
+const pagoda=(x,z,w,n,h,wall)=>{let y=5;const s=h*.74/n;for(let i=0;i<n;i++){const r=w*(1-i*.09);box(x,z,r*.6,r*.6,y,y+s*.72,wall,1);prism(rect(x,z,r*1.15,r*1.15),y+s*.6,y+s,'#4d5256',0,{pts2:rect(x,z,r*.55,r*.55)});y+=s}spire(x,z,.7,y,h+4,'#b89a4c')};
+/* bridges */
+const seen=[];for(const[x,z,L,w,a]of M.br){if(seen.some(s=>Math.hypot(s[0]-x,s[1]-z)<95))continue;seen.push([x,z]);prism(rect(x,z,L,w,a),5,7.4,'#c3bcae');if(L>120){for(let i=1;i<4;i++){const p=at(x,z,a,-L/2+L*i/4,0);prism(rect(p[0],p[1],5,w,a),-5,5,'#a9a294')}if(seen.length%3===0)for(const s of[-1,1])for(let i=0;i<10;i++){const f=t=>7.4+22*Math.sin(t*3.1416),u=t=>-L*.42+L*.84*t,A=at(x,z,a,u(i/10),s*w/2),D=at(x,z,a,u((i+1)/10),s*w/2),e=.7;prism([[A[0]-e,A[1]-e],[D[0]-e,D[1]-e],[D[0]+e,D[1]+e],[A[0]+e,A[1]+e]],0,0,'#5d86a6',0,{y2:[f(i/10),f(i/10+.1),f(i/10+.1),f(i/10)],b:[f(i/10)-2,f(i/10+.1)-2,f(i/10+.1)-2,f(i/10)-2]});box(A[0],A[1],.8,.8,7,f(i/10),'#5d86a6')}}}
+/* ---- palace ---- */
+{const[x,z]=TL(35.6836,139.7533);G.push([x,z,170]);const cu='#7fa08c',w='#efe9da';for(const[u,v,a,b,h]of[[0,0,70,34,13],[0,48,96,28,11],[-62,6,30,56,10],[62,6,30,56,10],[0,-44,60,26,10],[-70,-58,44,24,9],[66,-58,44,24,9],[0,92,40,20,9]]){box(x+u,z+v,a*.86,b*.82,4.5,h,w,1);hip(x+u,z+v,a,b,0,h,9,cu)}lab('Meiji Palace, the Emperor\'s residence',x,42,z);
+/* white corner keeps over the moats */
+for(const[la,lo,s]of[[35.68015,139.7528,1.1],[35.6848,139.7553,1.2],[35.6846,139.7603,.9],[35.6816,139.7604,.9]]){const p=TL(la,lo);prism(rect(p[0],p[1],20*s,18*s),4,12,'#8b8880',0,{top:.86});let y=12;for(let i=0;i<3;i++){const r=(14-i*3)*s;box(p[0],p[1],r,r,y,y+4,'#f3f1ea',1);prism(rect(p[0],p[1],r*1.4,r*1.4),y+4,y+6.4,'#4a4f55',0,{pts2:rect(p[0],p[1],r*.72,r*.72)});y+=6}}
+const b=TL(35.68815,139.7547);prism(rect(b[0],b[1],46,42),4.5,15,'#9b968a',0,{top:.88});lab('Edo Castle keep base',b[0],26,b[1]);
+const n=TL(35.67985,139.7539);for(const e of[0,26])prism(rect(n[0]+e,n[1]+e*.5,46,9,.5),5,8,'#c9c2b2')}
+/* Budokan */
+q=keep(35.6933,139.7499,60);{const[x,z]=q;prism(ngon(x,z,46,8,.39),4,20,'#d8d3c4',4);prism(ngon(x,z,53,8,.39),20,40,'#5f8a7c',0,{top:.1});dome(x,z,3.4,40,5,'#d9b65a',10);lab('Budokan',x,52,z)}
+/* ---- Tokyo Station, with both of its original domes ---- */
+{const[x,z]=TL(35.6812,139.7660),a=1.86,k='#a3543c',Q=(u,v)=>at(x,z,a,u,v),bx=(u,v,w,d,y0,y1,c=k,st=1,o)=>{const p=Q(u,v);prism(rect(p[0],p[1],w,d,a),y0,y1,c,st,o)};for(let i=-3;i<4;i++)G.push([...Q(i*48,0),42]);for(let i=-4;i<5;i++)G.push([...Q(i*50,-75),62]);for(let i=-4;i<5;i++)G.push([...Q(i*42,58),40]);
+bx(0,0,320,20,4,18);bx(0,0,322,22,18,24,'#4b5157',5,{top:.75});for(let i=-7;i<8;i++)bx(i*21,10.6,2.2,1,4,18,'#e8dcc6',0);bx(0,4,34,30,4,22);bx(0,4,35,31,22,30,'#4b5157',5,{top:.4});
+for(const s of[-1,1]){const p=Q(s*112,3);prism(ngon(p[0],p[1],21,8,a+.39),4,22,k,1);prism(ngon(p[0],p[1],22,8,a+.39),22,24,'#e8dcc6');dome(p[0],p[1],20,24,15,'#4b5157',8,.22);dome(p[0],p[1],4,39,4,'#7fa08c',8);for(const e of[-1,1]){const t=Q(s*112+e*19,12);prism(ngon(t[0],t[1],3.2,8),4,28,k);cone(t[0],t[1],3.8,28,7)}}
+function cone(x,z,r,y,h){prism(ngon(x,z,r,8),y,y+h,'#4b5157',0,{top:0})}
+for(let i=0;i<9;i++)bx(0,-34-i*13,300,8,8,9,'#c9ccca',0);for(let i=0;i<9;i++)bx(0,-34-i*13,420,3,4.6,6.4,i%2?'#5f8f4e':'#d8d8d4',0);bx(0,56,150,44,4,4.6,GRASS,0);lab('Tokyo Station, 1914',x,52,z)}
+/* ---- parliament: the real Imperial Diet ---- */
+q=keep(35.6759,139.7449,125);{const[x,z]=q,a=1.36,k='#d9cfba',Q=(u,v)=>at(x,z,a,u,v),bx=(u,v,w,d,y0,y1,c=k,st=4,o)=>{const p=Q(u,v);prism(rect(p[0],p[1],w,d,a),y0,y1,c,st,o)};bx(0,0,206,52,4,25);bx(0,-30,60,36,4,25);for(const s of[-1,1]){bx(s*74,8,42,70,4,27);bx(s*103,0,18,60,4,25)}bx(0,-46,34,8,4,28);bx(0,0,40,40,25,44);bx(0,0,33,33,44,52,k,4);for(let i=0;i<7;i++)bx(0,0,33-i*4.4,33-i*4.4,52+i*2.1,54.3+i*2.1,'#cfc4ae',0);bx(0,0,4,4,66,70,'#cfc4ae',0);bx(0,-120,150,120,4.5,5,GRASS,0);lab('Imperial Diet',x,82,z)}
+/* ---- Akasaka Palace ---- */
+q=keep(35.6803,139.7286,95);{const[x,z]=q,k='#e6e0d0';box(x,z,125,34,4,22,k,4);for(const s of[-1,1])box(x+s*58,z+18,22,66,4,22,k,4);prism(rect(x,z,125,34),22,27,'#7fa08c',0,{top:.8});for(const s of[-1,1])dome(x+s*34,z+8,6,24,7,'#7fa08c',12);lab('Akasaka Palace',x,46,z)}
+/* ---- Tokyo Tower ---- */
+q=keep(35.6586,139.7454,62);{const[x,z]=q,r=y=>44*Math.pow(1-y/262,1.75)+3.2;for(let i=0;i<13;i++){const y0=4+i*20,y1=y0+20,c=i%4===3||i===6?'#f1efe8':'#d8452b';for(const[a,b]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const w0=2.6-i*.13,w1=w0-.13,X0=x+a*r(y0),Z0=z+b*r(y0),X1=x+a*r(y1),Z1=z+b*r(y1);prism(rect(X0,Z0,w0*2,w0*2),y0,y1,c,0,{pts2:rect(X1,Z1,w1*2,w1*2)})}
+for(const[ax,s]of[[0,1],[0,-1],[1,1],[1,-1]]){const R0=r(y0),R1=r(y1),e=.8;for(const d of[-1,1]){const A=ax?[x+s*R0,z-d*R0]:[x-d*R0,z+s*R0],D=ax?[x+s*R1,z+d*R1]:[x+d*R1,z+s*R1];prism(rect(A[0],A[1],e*2,e*2),y0,y1,c,0,{pts2:rect(D[0],D[1],e*2,e*2)})}prism(ax?rect(x+s*R1,z,1.6,R1*2):rect(x,z+s*R1,R1*2,1.6),y1-1.6,y1,c)}}
+box(x,z,26,26,148,160,'#f1efe8',2);prism(ngon(x,z,7,12),250,257,'#f1efe8',2);box(x,z,3.4,3.4,262,300,'#d8452b');spire(x,z,1.3,300,333,'#f1efe8');box(x,z,60,44,4,22,'#cfc9bc',1);B.red.push(x,335,z);lab('Tokyo Tower, 333 m',x,336,z)}
+/* Zojoji and the shoguns' mausoleum, never bombed */
+q=keep(35.6575,139.7486,95);{const[x,z]=q;hall(x,z,48,40,1.5708,15,17,'#7d3b2c');hall(x+110,z+4,28,16,1.5708,15,10,'#a8432f');for(const[u,v]of[[-10,70],[-34,78],[-12,96],[-10,-72],[-36,-78],[-14,-98]])hall(x+u,z+v,18,15,0,10,9,'#9c3a28','#b89a4c');lab('Zojoji and the shoguns\' mausoleum',x,44,z)}
+/* ---- Asakusa ---- */
+q=keep(35.71475,139.79665,58);{const[x,z]=q;G.push([x-60,z+40,40],[x,z+62,30]);hall(x,z,52,46,0,15,21,'#a83a28','#5b6064');hall(x,z+78,34,16,0,15,12,'#a83a28');pagoda(x-62,z+58,15,5,48,'#a83a28');for(let i=0;i<22;i++)for(const s of[-1,1]){G.push([x+s*9,z+104+i*11.5,13]);prism(rect(x+s*10,z+104+i*11.5,8,10.8),4,8,'#c4513a',1);roof(x+s*10,z+104+i*11.5,9,11,0,8,2.6,'#5f8a7c','#c4513a')}hall(x,z+372,17,10,0,11,8,'#a83a28');G.push([x,z+372,20]);lab('Senso-ji, 1649',x,46,z)}
+q=keep(35.7157,139.7930,20);{const[x,z]=q,k='#a3543c';for(let i=0;i<10;i++){prism(ngon(x,z,8-i*.22,8),4+i*4.3,8.3+i*4.3,k,1);prism(ngon(x,z,8.5-i*.22,8),8+i*4.3,8.5+i*4.3,'#e0cdb4')}prism(ngon(x,z,5,8),47,55,'#c9b698',1);prism(ngon(x,z,6,8),55,61,'#4b5157',0,{top:0});lab('Ryounkaku, 1890',x,66,z)}
+/* Ueno */
+{const p=TL(35.7188,139.7765);G.push([p[0],p[1],70]);box(p[0],p[1],110,34,4,20,'#cdbb9c',1);hip(p[0],p[1],118,40,0,20,12,'#4a5a58');lab('Imperial Museum, Ueno',p[0],46,p[1]);const g=TL(35.7169,139.7716);pagoda(g[0],g[1],13,5,36,'#8f3d2c')}
+/* Meiji Shrine */
+{const p=TL(35.6764,139.6993);G.push([p[0],p[1],70]);hall(p[0],p[1],34,26,0,11,11,'#8a6a4c','#6f9583');hall(p[0],p[1]+44,30,12,0,10,8,'#8a6a4c','#6f9583');lab('Meiji Shrine',p[0],40,p[1])}
+/* ---- towers of 2008 ---- */
+const tw=(la,lo,h,w,d,a,k,s,n)=>{const p=keep(la,lo,Math.max(w,d)*.62+6);prism(rect(p[0],p[1],w,d,a),4,h,k,s);prism(rect(p[0],p[1],w*.6,d*.6,a),h,h+5,'#9a9d9b');if(h>140)B.red.push(p[0],h+8,p[1]);if(n)lab(n,p[0],h+10,p[1]);return p};
+for(const t of[[35.6826,139.7646,198,44,58,.3,'#a9bcc6',2,'Shin-Marunouchi, 198 m'],[35.6810,139.7639,179,46,56,.3,'#c9bda6',4],[35.6824,139.7690,205,38,60,.3,'#8fa9b9',2],[35.6786,139.7680,205,36,52,.3,'#8fa9b9',2],[35.6853,139.7650,155,40,50,.1,'#9fb0b8',2],[35.6868,139.7640,150,36,54,.1,'#b8b6ac',4],[35.6866,139.7733,195,40,46,.3,'#c3c9c8',2,'Nihonbashi Mitsui Tower'],[35.6716,139.7472,147,86,42,.35,'#cfd0ca',3],[35.6699,139.7503,140,44,60,.35,'#a8b4b8',2],
+[35.6604,139.7292,238,70,62,.2,'#93a9b6',2,'Mori Tower, 238 m'],[35.6663,139.7313,248,54,66,.3,'#b7a48c',4,'Midtown Tower, 248 m'],[35.6646,139.7400,201,40,56,.5,'#8fb0ae',2],[35.6646,139.7485,187,40,40,.1,'#b8c4c8',2],[35.6655,139.7618,216,42,58,.25,'#86a6b8',2],[35.6643,139.7629,213,34,66,.5,'#7f98a8',2,'Shiodome'],[35.6641,139.7597,193,46,38,.2,'#b9c2c4',2],[35.6672,139.7786,221,36,36,.7,'#d7d3c8',4],[35.6572,139.7826,195,36,40,.75,'#a3b4bc',2],[35.6566,139.7834,175,36,36,.75,'#b8c2c4',2],[35.6422,139.7136,167,38,44,.2,'#a86a52',4],[35.6565,139.6995,184,34,46,.4,'#dfe0dc',2],[35.7079,139.7523,142,52,42,.1,'#c9cfd0',2],[35.7001,139.7725,107,44,60,.05,'#9fb0b8',2],
+[35.6914,139.6928,210,46,46,.15,'#8f8f8c',3],[35.6917,139.6940,225,44,60,.15,'#4a4e54',2],[35.6915,139.6953,223,42,60,.15,'#a08e78',3],[35.6930,139.6952,200,48,40,.15,'#b8a58c',4],[35.6900,139.6945,180,60,30,.15,'#d9d9d2',4],[35.6857,139.6907,235,48,50,.15,'#c9c2b2',4,'Shinjuku Park Tower'],[35.6885,139.6966,161,40,40,.2,'#d0cabb',4]])tw(...t);
+q=keep(35.6896,139.6920,75);{const[x,z]=q,k='#b9b6ae';for(const s of[-1,1]){box(x,z+s*31,34,34,4,152,k,4);for(const e of[-1,1])prism(rect(x+e*8,z+s*31,15,24,.4),152,236,k,4)}box(x,z,34,40,4,152,k,4);B.red.push(x,245,z);lab('Tokyo City Hall, 243 m',x,246,z)}
+q=keep(35.6844,139.7031,34);{const[x,z]=q;let y=4;for(const[r,h]of[[46,104],[40,60],[32,40],[22,22],[13,14]]){box(x,z,r,r,y,y+h,'#c9bda6',4);y+=h}spire(x,z,2.4,y,272,'#c9bda6');B.red.push(x,274,z);lab('Yoyogi tower, 272 m',x,276,z)}
+/* ---- districts ---- the old quarters that came through 1912 */
+const OLD=[[35.7140,139.7955,560],[35.7225,139.7668,560],[35.7020,139.7392,330],[35.7030,139.7702,300],[35.6655,139.7853,270],[35.6733,139.7972,360],[35.7075,139.7865,260]].map(a=>[...TL(a[0],a[1]),a[2]]);
+const old=(x,z)=>{for(const o of OLD)if(Math.hypot(x-o[0],z-o[1])<o[2]*(1+.16*Math.sin(5*Math.atan2(z-o[1],x-o[0]))))return 1;return 0},free=(x,z,r)=>{for(const g of G)if(Math.abs(x-g[0])<g[2]+r&&Math.hypot(x-g[0],z-g[1])<g[2]+r)return 0;return 1};
+const CORE=TL(35.6785,139.7672),NODES=[[...TL(35.6908,139.6985),900,34],[...TL(35.6590,139.7010),700,26],[...TL(35.6640,139.7330),700,24],[...TL(35.6985,139.7720),600,26],[...TL(35.7115,139.7785),500,24],[...TL(35.6285,139.7395),700,30],[...TL(35.6965,139.8140),600,24]];
+for(const f of M.bl){const a=f[0]*Math.PI/180,P=pp(f.slice(1)),n=P.length;let cx=0,cz=0;for(const p of P){cx+=p[0]/n;cz+=p[1]/n}const D=Math.hypot(cx,cz),dc=Math.hypot(cx-CORE[0],cz-CORE[1]);
+const O=old(cx,cz)||P.some(p=>old(p[0],p[1])),c=Math.cos(a),s=Math.sin(a);let u0=1e9,u1=-1e9,v0=1e9,v1=-1e9;for(const p of P){const u=(p[0]-cx)*c+(p[1]-cz)*s,v=-(p[0]-cx)*s+(p[1]-cz)*c;u0=Math.min(u0,u);u1=Math.max(u1,u);v0=Math.min(v0,v);v1=Math.max(v1,v)}
+if(D<3600)prism(P,4,4.3,O?'#968b79':'#a09c90');
+let nd=0,nh=0;for(const N of NODES){const e=Math.hypot(cx-N[0],cz-N[1]);if(e<N[2]){nd=1-e/N[2];nh=N[3]}}
+const inner=dc<1300,port=cz>3300&&cx>-900&&cx<9000&&!nd&&(cx<0||cz>4300);
+/* lot width, lot depth, lane between back-to-back rows */
+const lw=inner?30:D<2600?(phone?30:23):D<4800?(phone?52:32):phone?82:46,ld=inner?26:D<2600?(phone?24:19):D<4800?(phone?34:23):phone?48:31,st=inner?9:D<3000?7:8,W=port?74:lw,L=port?44:ld;
+const ok=(x,z,w,d,m)=>{for(const[i,j]of[[1,1],[1,-1],[-1,1],[-1,-1]]){const p=at(x,z,a,i*w*m,j*d*m);if(!inP(p[0],p[1],P))return 0}return 1};
+/* the big lots, two rows deep, a street every eighth lot */
+let r=0;for(let v=v0+L/2;v<v1;v+=L+(r++%2?st:0)){let m=0;for(let u=u0+W/2;u<u1;u+=W+(++m%6?0:st)){const x=cx+u*c-v*s,z=cz+u*s+v*c;if(O&&old(x,z))continue;if(!ok(x,z,W,L,.44)){if(D<4200&&!phone&&inP(x,z,P)&&ok(x,z,W,L,.24)&&free(x,z,W*.4))prism(rect(x,z,W*.52,L*.52,a),4,4+rr(8,inner?26:15),pick(MOD),1);continue}if(!free(x,z,Math.max(W,L)*.5))continue;const e=rnd();
+if(e<(inner?.02:.05)){if(D<4000&&!phone)tree(x,z,.8);continue}let h,k=pick(MOD),sty=1;
+if(port){h=rr(8,15);k=pick(['#c9c7bf','#b9b8b2','#a8aaa8','#9fb0b8'])}else if(inner){h=rr(27,31.5);k=rnd()<.3?pick(STONE):k;sty=rnd()<.35?4:1;if(e>.975){h=rr(75,130);sty=2;k=pick(GLASS)}}else{const q=Math.max(0,1-D/5200);h=rr(8,15)+q*rr(4,15)+nd*rr(.4,1.2)*nh;if(e>.985-nd*.07){h=rr(42,72)+nd*rr(20,60);sty=rnd()<.5?2:1}else if(e>.93)h+=rr(8,20)}
+const w=W-rr(.8,2.6),d=L-rr(.8,3);prism(rect(x,z,w,d,a),4,4+h,k,sty,{roof:pick(['#8f8e89','#7f827f','#9d998e','#74797a','#8a7f72'])});if(inner&&!phone&&h<40)prism(rect(x,z,w*.4,d*.4,a),4+h,8+h,'#b5b1a6')}}
+/* machiya: two-storey wooden shophouses under tiled roofs, along narrow lanes */
+if(O){const w=phone?13:6.4,d=phone?17:11;let r=0;for(let v=v0+d/2;v<v1;v+=d+(r++%2?4.6:.6)){let m=0;for(let u=u0+w/2;u<u1;u+=w+(++m%13?0:4.4)){const x=cx+u*c-v*s,z=cz+u*s+v*c;if(!old(x,z)||!ok(x,z,w,d,.42)||!free(x,z,5))continue;const e=rnd();if(e<.05){if(!phone&&e<.025)tree(x,z,.6);continue}const h=rr(5.2,7.4),k=pick(WOOD);if(e>.965){prism(rect(x,z,w-.5,d-1.5,a),4,4+h+1.4,'#efece2',0);roof(x,z,w,d,a,5.4+h,2.6,'#3f444a','#efece2');continue}prism(rect(x,z,w-.35,d-1,a),4,4+h,k,1,{open:1});roof(x,z,w+.3,d+.6,a,4+h,rr(2.2,3),pick(TILE),k)}}}}
+/* ---- trees on the boulevards and in the parks ---- */
+for(let i=0;i<M.av.length;i+=2){const x=M.av[i],z=M.av[i+1],D=Math.hypot(x,z);if(phone&&(i/2)%(D<1500?2:7)||!phone&&D>2600&&(i/2)%2||!free(x,z,2))continue;tree(x,z,rr(.7,.95))}
+for(let i=0;i<M.tp.length;i+=2){const x=M.tp[i],z=M.tp[i+1];if(phone&&(i/2)%5||!phone&&(i/2)%2||!free(x,z,-8))continue;tree(x,z,rr(.85,1.3))}
+/* planted strips down the middle of Goto's boulevards */
+for(let i=0;i<M.md.length;i+=3){const x=M.md[i],z=M.md[i+1],r=M.md[i+2];if(r<4||!free(x,z,r))continue;prism(ngon(x,z,r,6,i),4,4.7,'#7f9a58');if(i/3%(phone?4:2)===0)tree(x+rr(-2,2),z+rr(-2,2),rr(.75,1))}
+/* the two gun batteries of 1853 left in the bay */
+for(const p of[[408,5143],[921,5159]]){prism(rect(p[0],p[1],150,130,.5),-4,5,'#9b968a');prism(rect(p[0],p[1],140,120,.5),5,6,'#7f9a58');for(let i=0;i<26;i++)tree(p[0]+rr(-60,60),p[1]+rr(-48,48),.9)}lab('Batteries of 1853',660,30,5150);
+if(unbuilt){/* ---- Kenzo Tange's city on the bay: the first stage of his 1960 plan ---- */
+const X0=1861,Z0=4608,A=1.1736,P=(u,v)=>at(X0,Z0,A,u,v),bx=(u,v,w,d,y0,y1,k,st=0,o)=>{const p=P(u,v);prism(rect(p[0],p[1],w,d,A),y0,y1,k,st,o)},CON='#d9d5ca',DK='#c4c1b8',seg=(u0,v0,u1,v1,w,y0,y1,k)=>{const a=P(u0,v0),b=P(u1,v1);prism(rect((a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(b[0]-a[0],b[1]-a[1])+w*.5,w,Math.atan2(b[1]-a[1],b[0]-a[0])),y0,y1,k)};
+/* three interlocking loops of elevated highway */
+const L=1240,H=210;for(let l=0;l<3;l++){const c=l*(L-150)+L/2,pt=[],N=36;for(let i=0;i<N;i++){const t=i/N*6.28319,ex=Math.cos(t),ey=Math.sin(t),k=Math.pow(Math.pow(Math.abs(ex),6)+Math.pow(Math.abs(ey),6),-1/6);pt.push([c+ex*k*L/2,ey*k*H])}const y=l%2?46:38;pt.forEach((p,i)=>{const n=pt[(i+1)%N];seg(p[0],p[1],n[0],n[1],26,y,y+3,DK);seg(p[0],p[1],n[0],n[1],2,y+3,y+4.6,CON);const q=P(p[0],p[1]);prism(ngon(q[0],q[1],3.4,6),-5,y,CON)});
+/* civic platform below, office floors bridging between service towers */
+bx(c,0,L-170,H*1.5,3,7,'#cfcabd');for(let i=0;i<7;i++)for(const v of[-88,88]){const u=c-480+i*160,h=[132,176,118,205,150,188,126][(i+l*2+(v>0?3:0))%7];bx(u,v,19,19,7,h,CON,0);if(i<6)for(let f=0;f<4;f++){if(rnd()<.2)continue;const y0=52+f*36,hh=rr(14,26);if(y0+hh>h+30)break;bx(u+80,v,141,17,y0,y0+hh,pick(['#e4e1d8','#cfd4d4','#dcd6c8']),2)}if(i%2===0&&v<0)for(let f=0;f<2;f++)bx(u,0,17,157,66+f*44,82+f*44,'#d6d8d4',2);if(h>180){const q=P(u,v);B.red.push(q[0],h+4,q[1])}}
+for(let i=0;i<(phone?14:44);i++){const p=P(c+rr(-520,520),rr(-46,46));tree(p[0],p[1],.9)}}
+/* the approach from Harumi */
+for(const v of[-40,40])seg(-330,v,20,v,22,30,33,DK);
+/* housing: great tent-shaped terraces on their own platforms, on roads at right angles to the axis */
+for(let l=0;l<3;l++)for(const s of[-1,1]){const c=l*(L-150)+L/2;for(const e of[-250,250]){const u=c+e;seg(u,s*H,u,s*(H+930),18,11,13.4,DK);for(let i=0;i<8;i++){const p=P(u,s*(H+60+i*120));prism(ngon(p[0],p[1],2.6,6),-5,11,CON)}for(let j=0;j<3;j++){const v=s*(H+190+j*300);bx(u,v,206,232,-4,5,'#c9c4b6');for(const o of[-1,1])bx(u+o*92,v,12,220,5,5.5,GRASS);const n=phone?7:15,HH=[92,108,84][(j+l)%3],R=t=>8+72*Math.pow(1-t,1.75);for(let f=0;f<n;f++){const t0=f/n,t1=(f+1)/n,le=196*(1-t0*.14);for(const o of[-1,1])bx(u+o*R(t0+.04),v,17,le,5+HH*t0,5+HH*t1,'#e9e4d6',1,{roof:'#a9b48a'})}for(const o of[-1,1])bx(u,v+o*78,14,9,5,HH+13,CON,0)}}}
+{const p=P(L*1.4,0);lab('Tange\'s bay city, first stage',p[0],236,p[1])}
+/* ---- Foster's Millennium Tower, 840 m, two kilometres offshore ---- */
+{const x=5300,z=8300,r=h=>66*Math.pow(1-h/770,.82)+3,N=phone?20:32;prism(ngon(x,z,205,40),-5,5,'#c9c4b6');prism(ngon(x,z,192,40),5,5.2,'#7fa7b8');prism(ngon(x,z,104,32),5,9,'#d2cdc0');prism(ngon(x,z,84,32),9,26,'#cfd6d6',2,{top:.86});let y=9;while(y<690){const h=Math.min(46,690-y);prism(ngon(x,z,r(y),N),y,y+h-5,'#a5bfcb',2,{pts2:ngon(x,z,r(y+h-5),N)});prism(ngon(x,z,r(y+h-5)*.9,N),y+h-5,y+h,'#e8ecec');y+=h}
+/* the helical steel cage, wound both ways */
+for(const s of[-1,1])for(let j=0;j<6;j++)for(let i=0;i<(phone?26:46);i++){const n=phone?26:46,f=t=>{const h=9+t*690,a=s*t*5.2+j*1.0472;return[x+(r(h)+1.4)*Math.cos(a),h,z+(r(h)+1.4)*Math.sin(a)]},a=f(i/n),b=f((i+1)/n),w=1.5*(1-i/n*.55);prism(rect(a[0],a[2],w*2,w*2),a[1],b[1],'#eef1f0',0,{pts2:rect(b[0],b[2],w*2,w*2)})}
+prism(ngon(x,z,r(690)+2,20),690,704,'#dfe5e6');prism(ngon(x,z,8,12),704,762,'#cfd6d8',0,{top:.4});spire(x,z,3,762,840,'#e6eaea');for(const h of[300,520,705,842])B.red.push(x+(h<800?r(h):0),h,z);
+/* causeway to the bay city */
+const b=P(2*(L-150)+L/2+250,-(H+930)),d=Math.hypot(b[0]-x,b[1]-z),an=Math.atan2(b[1]-z,b[0]-x);prism(rect((b[0]+x)/2+Math.cos(an)*95,(b[1]+z)/2+Math.sin(an)*95,d-190,16,an),12,14.4,DK);for(let u=230;u<d;u+=90)prism(ngon(x+u*Math.cos(an),z+u*Math.sin(an),2.4,6),-5,12,CON);
+for(let i=0;i<14;i++){const a=i*.4488,p=[x+150*Math.cos(a),z+150*Math.sin(a)];box(p[0],p[1],22,5,5.2,8,'#f4f4f0',0,{a:a+1.57})}lab('Millennium Tower, 840 m',x,846,z)}}
+/* boats */
+for(let i=0;i<26;i++){const x=rr(500,6600),z=rr(4300,9600);if(unbuilt&&Math.hypot(x-5300,z-8300)<260)continue;const a=rr(0,3.14);let bad=0;for(const p of M.land){const P=p;if(Math.abs(P[0]-x)<800&&Math.abs(P[1]-z)<800&&inP(x,z,pp(P))){bad=1;break}}if(bad)continue;prism(rect(x,z,rr(30,90),rr(8,13),a),0,3,'#e8e6df');prism(rect(x,z,16,7,a),3,8,'#f6f5f0',1)}
+/* land beyond the traced map: suburbs, hills, and Mount Fuji far to the west */
+prism([[-19000,-18000],[-6690,-18000],[-6690,18000],[-19000,18000]],-6,3.9,'#85887a');prism([[-6690,-18000],[19000,-18000],[19000,-2500],[6780,-2500],[6780,-5420],[-6690,-5420]],-6,3.9,'#85887a');prism([[-6690,8080],[80,8080],[-900,10800],[-2600,14000],[-3500,18000],[-6690,18000]],-6,3.9,'#85887a');prism([[6780,-2500],[19000,-2500],[19000,3000],[12000,3300],[8200,2700],[6780,2700]],-6,3.9,'#85887a');
+for(let i=0;i<(phone?1000:3400);i++){const e=rnd();let x,z;if(e<.45){x=-6750-5800*Math.pow(rnd(),1.7);z=rr(-8000,8500)}else if(e<.8){x=rr(-6700,12000);z=rr(-10500,-5480)}else if(e<.9){x=rr(-6600,-1700);z=rr(8150,11500)}else{x=rr(6850,12000);z=rr(-5400,2500)}const w=rr(60,150);prism(rect(x,z,w,rr(40,100),rr(-.5,.5)),3.9,rr(9,17),pick(MOD),1,{roof:'#a7a59d'})}
+for(const[x,z,r,h]of[[-15500,1500,4200,560],[-16500,-3500,4600,640],[-14800,6800,3600,430],[-16500,-8500,4500,520]])prism(ngon(x,z,r,16),3,h,'#6f8577',0,{top:.08});
+{const x=-16800,z=6500,R=[[4300,3],[2500,480],[1350,930],[640,1290],[260,1500]];for(let i=0;i<4;i++)prism(ngon(x,z,R[i][0],28),R[i][1],R[i+1][1],i<1?'#6d7f8c':i<2?'#6b7b90':'#aebedb',0,{pts2:ngon(x,z,R[i+1][0],28)});lab('Mount Fuji',x,1650,z)}
+for(const[n,la,lo]of[['Ginza',35.6715,139.7650],['Nihonbashi',35.6840,139.7745],['Kagurazaka, old quarter',35.7020,139.7392],['Yanaka, old quarter',35.7225,139.7668],['Asakusa, old quarter',35.7105,139.7935],['Shibuya',35.6590,139.7010],['Shinjuku',35.6930,139.7010],['Harumi',35.6540,139.7830],['Shinagawa',35.6285,139.7395]]){const p=TL(la,lo);lab(n,p[0],44,p[1])}
+B.low=1;return finish()}
 /* ---------- app ---------- */
-const V={ny:[['From the harbor',[-560,95,6500],[190,205,4400]],['Twin Towers',[-1150,330,5350],[-60,215,4580]],['Brooklyn Bridge',[1960,70,4440],[500,150,4590]],['Battery Bridge',[250,900,9050],[600,0,5750]],['Madison Square',[-500,150,800],[215,205,690]],['Midtown',[1350,430,330],[180,130,-900]],['Up the island',[-300,900,6700],[60,60,2400]],['From Central Park',[-330,240,-4100],[60,150,-900]]],
+const V={tyo:[['Palace and Marunouchi',[-900,420,1500],[260,60,60]],['Tokyo Station',[120,62,-212],[371,18,-128]],['Asakusa',[3010,130,-3350],[3110,14,-3790]],['Showa boulevard',[1080,170,900],[1000,30,-300]],['Imperial Diet',[-1020,120,330],[-1530,30,455]],['Tokyo Tower',[-900,190,3050],[-1480,130,2370]],['Bay city',[900,850,8300],[2500,60,5950]],['Between the loops',[2010,120,4180],[2330,105,5500]],['Millennium Tower',[3500,330,9900],[5230,400,8300]],['Shinjuku and Fuji',[-3300,420,-2350],[-6200,190,-1000]],['Street plan',[300,2600,2700],[250,0,-200]],['Whole city',[4300,1500,8300],[900,0,2300]]],
+ny:[['From the harbor',[-560,95,6500],[190,205,4400]],['Twin Towers',[-1150,330,5350],[-60,215,4580]],['Brooklyn Bridge',[1960,70,4440],[500,150,4590]],['Battery Bridge',[250,900,9050],[600,0,5750]],['Madison Square',[-500,150,800],[215,205,690]],['Midtown',[1350,430,330],[180,130,-900]],['Up the island',[-300,900,6700],[60,60,2400]],['From Central Park',[-330,240,-4100],[60,150,-900]]],
 fra:[['Old town from the river',[560,105,390],[-330,72,-60]],['Reichstag',[-1016,20,318],[-893,25,203]],['Römerberg',[84,58,58],[-34,8,24]],['Old lanes',[250,150,-330],[20,0,-70]],['Banks and ramparts',[-120,300,560],[-760,95,-230]],['Hellerhof',[-3600,330,1200],[-3910,0,620]],['Römerstadt',[-3010,260,-4150],[-3130,0,-4720]],['Praunheim',[-4800,240,-3400],[-5070,0,-3710]],['Westhausen',[-4660,250,-2220],[-4990,0,-2600]],['Street plan',[250,900,1250],[-60,0,-420]],['Docks',[1500,420,1050],[2700,0,-60]],['Whole city',[500,1700,3300],[-500,0,-500]],['Reichstag square',[-979, 7, 274],[-919, 19, 221]],['Gutleutstrasse window',[-2559,34,1454],[-1300,60,480]]],
 chi:[['From the lake',[2350,330,1250],[-650,185,250]],['Down Congress axis',[820,260,600],[-1700,70,600]],['The height line',[-420,520,2350],[-840,90,200]],['Spire and river',[-150,330,-1500],[-880,240,-300]],['Civic Center',[-1390,400,1190],[-1860,70,600]],['From the river mouth',[1250,170,-1250],[-750,120,100]],['The whole plan',[2100,2500,2300],[-350,0,560]]]};
 const NOTE={ny:()=>unbuilt?'Manhattan in 2008 with the original World Trade Center, plus three designs our world never finished: Metropolitan Life North, the NYSE Tower and the Brooklyn-Battery Bridge.':'Manhattan in 2008 with the original World Trade Center. Major landmarks are placed and sized from life; the blocks between them are generated.',
+tyo:()=>'The capital of the Japanese Empire. The earthquake and fire of 1912 took about half the old city, and Shinpei Goto rebuilt it with his boulevards at full width. Coast, avenues and parks are traced from OpenStreetMap (© OpenStreetMap contributors); buildings between the landmarks are generated.'+(unbuilt?' Never built in our world: Kenzo Tange\'s city on the bay and Norman Foster\'s 840 m Millennium Tower.':''),
 fra:()=>'The capital of the German Empire. With no bombing in 1944, the medieval old town and the Paulskirche still stand. The inner city follows a Meyers map from about 1905 and August Ravenstein\'s city plan. The rest is traced from OpenStreetMap (© OpenStreetMap contributors), and the Nidda valley estates from plans by Manlio Michieletto (CC BY 4.0).'+(unbuilt?' Never built in our world: Ludwig Bohnstedt\'s Reichstag, the Millennium Tower and Ernst May\'s Goldstein.':''),
 chi:()=>`Counting ${capB} blocks inland from Michigan Avenue puts the line at ${['','','State Street','Dearborn Street','Clark Street','LaSalle Street','Wells Street','Franklin Street'][capB]||'the river and beyond'}. ${capB<=7?'The Sears Tower site falls outside it, so it can still be built.':'The Sears Tower site is now inside the limit, so it is gone.'}${unbuilt&&capB>5?' 7 South Wells is inside it too.':''}`};
-const CITIES={ny:['New York',buildNY,[-.82,.57]],chi:['Chicago',buildCHI,[.8,.6]],fra:['Frankfurt',buildFRA,[-.55,.83]]};
+const CITIES={ny:['New York',buildNY,[-.82,.57]],chi:['Chicago',buildCHI,[.8,.6]],fra:['Frankfurt',buildFRA,[-.55,.83]],tyo:['Tokyo',buildTYO,[-.62,.78]]};
 const built={};/* opened from the globe: the frame's name says so and names the city */
-const EMB=/^lsglobe:(\w+)$/.exec(window.name||''),KEY={ny:'new-york',chi:'chicago',fra:'frankfurt'},tell=(m,x)=>{if(EMB)parent.postMessage({ls:m,...x},'*')},HK=location.hash.slice(1);
+const EMB=/^lsglobe:(\w+)$/.exec(window.name||''),KEY={ny:'new-york',chi:'chicago',fra:'frankfurt',tyo:'tokyo'},tell=(m,x)=>{if(EMB)parent.postMessage({ls:m,...x},'*')},HK=location.hash.slice(1);
 const START=EMB?EMB[1]:(Object.keys(KEY).find(k=>KEY[k]===HK)||'ny');if(EMB){$('back').hidden=false;ctl.maxDistance=8200}
 let city=START,tod=1,labels=true,fly=null,vi=0,cur=null,mix=null;const els=[],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const st8={};for(const k of['top','hor','sun','sky'])st8[k]=new T.Color;let el,ii,hh,nn;
