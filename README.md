@@ -4,6 +4,8 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 **[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 11 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
 
+**[Open the atlas of computing](https://blairsmodsender.github.io/Long-Springtime-Globe/computing/)**: how this world finished Babbage's Engine and opened its internet in 1969, with an entry for each of 26 inventions.
+
 ## What you can do
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.

@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How the world learned to compute</title><meta name="description" content="An atlas of computing from The Long Springtime, an alternate history where Babbage finished his Engine and the internet opened in 1969."><link rel="canonical" href="https://blairsmodsender.github.io/Long-Springtime-Globe/computing/"><meta property="og:title" content="How the world learned to compute"><meta property="og:description" content="An atlas of computing from The Long Springtime, an alternate history where Babbage finished his Engine and the internet opened in 1969."><meta property="og:url" content="https://blairsmodsender.github.io/Long-Springtime-Globe/computing/"><meta property="og:type" content="website"><meta property="og:image" content="https://blairsmodsender.github.io/Long-Springtime-Globe/computing/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe1fa,#0c2436);--ink:light-dark(#10212e,#eaf4fb);--soft:light-dark(#3c5566,#a9c3d3);--line:light-dark(#8fbfe0,#2c4c61);--hot:light-dark(#b8391c,#ff8f6e);--page:light-dark(#ffffff,#132f43)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.58 "Jost","Century Gothic",Futura,sans-serif;overflow-x:clip}
+section{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}section>*{max-width:1200px;margin-inline:auto}.page{background:var(--page)}
+h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 12px}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:22px}
+p{margin:0 0 14px}section>p{padding-right:max(0px,calc(100% - 66ch))}.small{font-size:15px;color:var(--soft)}
+button{font:500 17px "Jost","Century Gothic",Futura,sans-serif;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:22px;background:transparent;color:inherit;cursor:pointer}button.go{background:var(--ink);color:var(--sea)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px max(5vw,16px);background:var(--page);font-size:16px}nav a{color:var(--ink);min-height:44px;display:flex;align-items:center;text-underline-offset:4px}nav a[aria-current]{font-weight:600;text-decoration:none}a{color:var(--hot)}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap"></head><body><nav aria-label="Site"><a href="./" aria-current=page>Atlas</a><a href="inventions.html">All inventions</a><a href="../">World globe</a></nav>
+<section>
+<style>.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 48px;align-items:center}.hero header{grid-column:1/3}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:580px;margin:auto}.globe canvas{position:absolute;inset:0;width:100%;height:100%}#pins{touch-action:pan-y;cursor:grab}
+.yr{font-size:68px;line-height:1;font-weight:600;color:var(--hot);font-variant-numeric:tabular-nums}.where{color:var(--soft);margin-bottom:10px}#card{min-height:15.5em}
+#step{width:100%;height:44px;accent-color:var(--hot);margin:0}.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.hero header{grid-column:1}.globe{max-width:340px}.yr{font-size:52px}#card{min-height:17em}}</style>
+<div class="hero"><header><p class="small" style="margin-bottom:6px">UDN Atlas of Computing, January 1, 2008</p><h1>How the world learned to compute</h1><p style="max-width:62ch">From one brass machine in London to a network that reaches Mars. Turn the globe and follow 156 years of invention.</p></header>
+<div class="globe"><canvas id="earth"></canvas><canvas id="pins" role="img" aria-label="Globe marking where each invention first worked"></canvas></div>
+<div><div id="card" aria-live="polite"><div class="yr" id="yr"></div><h3 id="nm"></h3><div class="where" id="wh"></div><p id="tx"></p><p><a id="more" href="inventions.html">Read the full entry</a></p></div>
+<input type="range" id="step" min="0" value="0" aria-label="Choose an invention"><div class="row"><button id="prev">Previous</button><button id="play" class="go">Play</button><button id="next">Next</button></div></div></div>
+</section>
+<section class="page">
+<h2>Four ages of the machine</h2>
+<style>.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:30px 56px;margin-top:22px}.ages h3 span{display:block;color:var(--hot);font-size:17px;font-weight:500;margin-bottom:4px}</style>
+<div class="ages">
+<article><h3><span>1852 to 1902</span>The age of brass</h3><p>Reform swept Europe in 1848. In London, the new Chartist government wanted public works that served everyone, and it finished Charles Babbage's Analytical Engine. Ada Lovelace lived to turn its instructions into a profession, and George Boole lived to see his logic built.</p><p>France had a copy by 1863. Germany, the United States and Russia followed. When the Great Eastern Crisis became a world war in 1875, both sides fought by timetable. Britain fielded the finest machine of the war, a relay computer finished in 1878. The Allies had more machines, and they won.</p></article>
+<article><h3><span>1903 to 1929</span>The age of glass</h3><p>The valve arrived two years before the Second World War, and the first computer built from valves arrived a year after it ended. By then the lesson was plain: whoever calculated fastest aimed best.</p><p>A guided missile race followed. Then the markets fell in 1912, and the Great Depression lasted twelve years. The great powers cut almost everything except their laboratories. Missile guidance needed crystals of extraordinary purity, and by 1926 Munich could grow them.</p></article>
+<article><h3><span>1930 to 1968</span>The age of the crystal</h3><p>Dresden's transistor of 1930 was no surprise to anyone in the field. American, British and Chinese teams had their own within a few years. Whole circuits were placed on a single chip by 1941, and whole computers by 1954.</p><p>Space gave those chips their first great customer. Crews bound for the Moon and then Mars needed small machines that never failed, and networks that forgave a lost message.</p></article>
+<article><h3><span>1969 to today</span>The age of the network</h3><p>The network opened to the public in 1969. Two years later, much of the world watched the first Mars landings through it, and argued through it about what the landers had found.</p><p>Smart devices filled the shops at the start of the 1980s. Simple assistants came with them, good for schedules and translation and little else. The first that could truly hold a conversation came from China's SYS-TER programme in 1987.</p></article>
+</div>
+</section>
+<section>
+<h2>No nation did it alone</h2>
+<p>Almost every invention in this atlas was made at least twice. Each mark is a breakthrough that first worked in that country.</p>
+<style>.lane{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;border-top:1px solid var(--line);height:42px}.lane b{font-weight:500}.tr{position:relative;height:100%}.tr i{position:absolute;top:9px;height:24px;width:5px;margin-left:-2px;border-radius:2px;background:var(--ink)}.tr i.on{background:var(--hot);top:3px;height:36px;width:7px}.tr u{position:absolute;top:0;height:100%;background:var(--ink);opacity:.1}.tr span{position:absolute;transform:translateX(-50%);font-size:14px;color:var(--soft);line-height:42px}
+@media(max-width:640px){.lane{display:block;height:auto;padding-top:5px}.lane .tr{height:40px}}</style>
+<div id="lanes" style="margin-top:18px"></div>
+<p class="small" style="margin-top:10px">Shaded: the First World War, 1875 to 1880; the Second World War, 1905 to 1910; the Great Depression, 1912 to 1924.</p>
+<style>.sch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:30px}.sch p{margin:0}</style>
+<div class="sch">
+<div><h3>Ireland</h3><p>A Dublin clerk designed an Engine small enough for a desk in 1909. Shipping offices bought it by the thousand.</p></div>
+<div><h3>Spain</h3><p>Madrid's electric arithmometer took its orders from a typewriter, and taught offices to expect an answer in print.</p></div>
+<div><h3>Japan</h3><p>Tokyo built phase-resonance machines that store a number in the rhythm of a circuit. Slow, cheap and nearly unbreakable, they ran half the world's ports.</p></div>
+<div><h3>Russia</h3><p>Moscow's three-state computers counted in minus one, zero and one. Engineers still call them the most elegant machines ever sold.</p></div>
+<div><h3>Italy</h3><p>Ivrea's typewriter works put a handsome computer on the ordinary desk, from Turin to Tripoli.</p></div>
+<div><h3>Bharat</h3><p>The young federation had few factories and many languages. It became the world's workshop for software and translation.</p></div>
+</div>
+</section>
+<section class="page">
+<h2>Five choices that made it possible</h2>
+<style>.ch{border-top:2px solid var(--ink);padding:16px 0 6px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:4px 40px}.ch h3{margin:0}.ch p{max-width:62ch}@media(max-width:700px){.ch{grid-template-columns:minmax(0,1fr)}}</style>
+<div style="margin-top:20px">
+<div class="ch"><h3>They finished the first machine</h3><p>London built a small working Engine before a great one. Every rival after 1852 was copying something that ran.</p></div>
+<div class="ch"><h3>They kept the laboratories open</h3><p>Through twelve years of Depression, governments closed ministries before they closed physics institutes. The crystals of 1926 and the transistor of 1930 came out of those rooms.</p></div>
+<div class="ch"><h3>They paid for purity</h3><p>Nobody needed perfect germanium until missiles did. A weapons programme gave the world its most peaceful material.</p></div>
+<div class="ch"><h3>They shared what they knew</h3><p>The Geneva Convention on Open Science, signed in 1911 by winners, losers and neutrals, required basic research to be published. Discoveries began crossing borders in months.</p></div>
+<div class="ch"><h3>They built the factories early</h3><p>China and the United States learned to turn a laboratory curiosity into a million identical parts. Prices fell, and machines left the ministry for the home.</p></div>
+</div>
+</section>
+<section style="background:light-dark(#10212e,#06141f);color:#eaf4fb">
+<h2>What it cost</h2>
+<p>None of this came free, and the harm often came first.</p>
+<style>.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px 56px;margin-top:22px}.cost h3{color:#ff9d80}</style>
+<div class="cost">
+<div><h3>War by calculation</h3><p>Engines moved armies faster than diplomats could stop them. By the 1910s, guided missiles let governments destroy a city district from another country.</p></div>
+<div><h3>People as entries</h3><p>Colonial offices used tabulators to count, tax and conscript. Some of the independence movements that ended those empires began by burning card rooms.</p></div>
+<div><h3>The registries</h3><p>Early genetics met early computing and produced eugenics boards with perfect records. Their files are now kept open as a warning.</p></div>
+<div><h3>Vanished work</h3><p>Engine clerks were a mass profession by 1880 and nearly gone by 1950. Freight, farming and factory work followed within a generation of SYS-TER.</p></div>
+</div>
+</section>
+<section>
+<h2>An ordinary day in 2008</h2>
+<p>About three quarters of humanity was online by 1991. Today it is hard to find anyone who isn't, on Earth or off it.</p>
+<div class="sch" style="margin-top:22px">
+<div><h3>In a pocket</h3><p>A typical handset carries a gate-all-around chip, about 16 GB of memory and a terabyte of storage. Its assistant works without a connection, in the owner's own language.</p></div>
+<div><h3>At a clinic in N'Djamena</h3><p>An assistant reads the scan before the patient sits down. The doctor decides, because the law says a person must.</p></div>
+<div><h3>In a ministry in Nanjing</h3><p>SYS-TER drafts an answer in seconds. The Federation then debates it for weeks, by design. Every binding decision needs a human signature.</p></div>
+<div><h3>On a freight line in Kansas</h3><p>Trains cross the continent without drivers, on public track, under the eye of a crew in a control room.</p></div>
+<div><h3>At Armstrong City</h3><p>The Moon is a little over a second away, so calls feel almost normal. Mars is 3 to 22 minutes away, so its settlers keep their own copy of the network.</p></div>
+<div><h3>Aboard the IPV Yeong</h3><p>Three months from home, the ship's computers watch over sealed samples of living things from Titan and Enceladus.</p></div>
+</div>
+</section>
+<section class="page">
+<h2>What forecasters expect by 2026</h2>
+<p>Transistors are now only a few dozen atoms across. The next eighteen years will be about building upward, moving data with light and wasting less heat.</p>
+<style>dl{margin:22px auto 0}dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:2px 40px;border-top:1px solid var(--line);padding:12px 0}dt{font-weight:600}dd{margin:0;max-width:64ch}@media(max-width:640px){dl div{grid-template-columns:minmax(0,1fr)}}</style>
+<dl>
+<div><dt>Everyday chips</dt><dd>Transistors stacked in pairs, one on top of the other, sold as interchangeable blocks that work across makers. Today's gate-all-around parts become the budget choice.</dd></div>
+<div><dt>The average handset</dt><dd>48 to 64 GB of layered memory, about 4 TB of storage, a solid-state battery, and memory that survives a power cut.</dd></div>
+<div><dt>The frontier</dt><dd>Channels one molecule thick, made without silicon. Only governments and the largest data halls will afford them at first.</dd></div>
+<div><dt>Light instead of wire</dt><dd>Chips in servers already talk by light. Costly handsets should follow.</dd></div>
+<div><dt>Quantum machines</dt><dd>Useful for chemistry, materials and code-breaking. Not expected in the home.</dd></div>
+<div><dt>Assistants</dt><dd>Able to run a long project from start to finish. The open question is how much a society should let them, and who answers when they are wrong.</dd></div>
+<div><dt>What won't change</dt><dd>The speed of light. No machine will make a conversation with Mars feel like one across a table.</dd></div>
+</dl>
+</section>
+<section>
+<h2>The world that might have been</h2>
+<p>Readers of the popular novel <i>Twilight of Autumn</i> will know its strange premise: the revolutions of 1848 fail, Babbage's Engine is never finished, and the machine is forgotten for a century.</p>
+<p>In that world the transistor waits until 1947, and the public has no network until the 1990s. Critics have called it the least believable part of the book. After all, the drawings were right there.</p>
+</section>
+<footer style="padding:22px max(5vw,16px) 40px;background:var(--page)"><p class="small" style="max-width:1200px;margin:auto">The Long Springtime is a work of alternate history. <a href="real-history.html">See the real history behind it</a>. Terrain adapted from the Equal Earth Physical Map by Tom Patterson (public domain), redrawn with the lakes of this world.</p></footer>
+<script src="terrain.js"></script>
+<script>{
+const $=i=>document.getElementById(i),UK='United Kingdom',DE='German Empire',US='United States',CN='Federal Republic of China';
+const S=[
+[1852,'The Analytical Engine','London',UK,-.1,51.5,'Steam drives it, punched cards instruct it, and it fills a hall. It can follow any set of instructions it is given, which no machine had ever done.'],
+[1863,'The first foreign Engine','Paris','France',2.35,48.85,'French workshops reach the same result with cheaper parts. Berlin, New York and St Petersburg are close behind, and the secret is out for good.'],
+[1877,'The office tabulator','Manchester',UK,-2.24,53.48,'Mills and banks want something the size of a desk. Small calculating machines soon outnumber Engines a thousand to one.'],
+[1878,'The relay computer','London',UK,-.1,51.5,'Telegraph switches replace brass wheels, and numbers become on and off. It is built for a war that Britain goes on to lose.'],
+[1903,'The amplifying valve','Vienna',DE,16.37,48.2,'A wire grid inside a glass bulb lets a faint signal control a strong one. Radio comes first, computing soon after.'],
+[1911,'The valve computer','Hamburg',DE,10,53.55,'Ordered in wartime and finished in peace, it works a thousand times faster than relays. It also burns out twice a day.'],
+[1915,'The physics of crystals','Göttingen',DE,9.93,51.53,'With relay and valve machines doing the sums, physicists explain why some crystals conduct and others refuse.'],
+[1926,'Pure germanium','Munich',DE,11.58,48.14,'Missile guidance demands crystals with almost no flaws. Munich learns to grow them, and everything after depends on it.'],
+[1930,'The transistor','Dresden',DE,13.74,51.05,'A sliver of crystal does the work of a glass valve, with no heat and no glow. Four other nations build one within a few years.'],
+[1939,'The laser','Jena',DE,11.59,50.93,'The lens makers of Jena produce light in perfect step. Nobody is quite sure what it is for.'],
+[1941,'The integrated circuit','Stuttgart',DE,9.18,48.78,'Several transistors are made at once on one piece of crystal. An American team announces the same idea that winter.'],
+[1946,'Optical fibre','Frankfurt',DE,8.68,50.11,'Glass thread carries laser light for miles. The spare cable laid along the railways will matter a great deal in thirty years.'],
+[1950,'The packet network','Boston',US,-71.06,42.36,'Messages are cut into pieces that find their own way. The space programmes need a network that can lose a station and carry on.'],
+[1954,'The microprocessor','Santa Clara',US,-121.95,37.35,'A whole computer on one chip, made for spacecraft and bought by everyone.'],
+[1958,'The home computer','Seattle',US,-122.3,47.6,'It arrives as a hobby and becomes furniture.'],
+[1959,'One shared network language','Washington',US,-77.04,38.9,'American, German and Chinese networks agree on common rules. The meeting takes nine weeks and changes the century.'],
+[1960,'The mobile telephone network','Chicago',US,-87.63,41.88,'The telephone comes loose from the wall.'],
+[1966,'The web','New York',US,-74,40.7,'Pages that point to other pages. A library with no closing time and no librarian.'],
+[1969,'The public network opens','San Francisco',US,-122.42,37.77,'Anyone may now connect. Nanjing opens its own gateway the same season, and Berlin follows.'],
+[1976,'Broadband for all','Guangzhou',CN,113.26,23.13,'China brings fibre to ordinary homes first, street by street, on the path of its railways.'],
+[1977,'The computing utility','Hangzhou',CN,120.16,30.27,'Computing is sold like electricity: from a distance, by the hour, to anyone.'],
+[1978,'The smart device','Austin',US,-97.74,30.27,'Telephone, camera and computer in one hand. By the early 1980s it is the most common machine on Earth.'],
+[1980,'Machines that learn','Beijing',CN,116.4,39.9,'SYS-TER has been funded since the 1960s. With a public network to learn from, it finally begins to teach itself.'],
+[1987,'The conversational assistant','Nanjing',CN,118.8,32.06,'Earlier assistants set alarms. This one can explain, argue and admit it isn\'t sure.'],
+[1991,'Three quarters of humanity online','Dar es Salaam','Commonwealth of East Africa',39.28,-6.8,'The UDN counts the connected and passes the mark for the first time. East Africa gains more users that year than any other region.'],
+[1994,'The gate-all-around chip','New York',US,-74,40.7,'The gate now wraps the whole channel, because there is nowhere left to shrink. It becomes the standard part in almost everything.']];
+const IDS=['analytical-engine', 'rival-engines', 'office-tabulator', 'relay-computer', 'amplifying-valve', 'valve-computer', 'crystal-physics', 'pure-germanium', 'transistor', 'laser', 'integrated-circuit', 'optical-fibre', 'packet-network', 'microprocessor', 'home-computer', 'shared-language', 'mobile-telephone', 'web', 'public-network', 'broadband', 'computing-utility', 'smart-device', 'deep-learning', 'assistant', 'three-quarters', 'gate-all-around'];let i=0,lon=0,lat=45,tm=0,an=0,dg=null;const still=matchMedia('(prefers-reduced-motion:reduce)').matches,E=$('earth'),P=$('pins'),rad=Math.PI/180;
+const gl=E.getContext('webgl',{alpha:true,premultipliedAlpha:true});let pr,ready=false;
+if(gl){
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 c;uniform float k;
+ void main(){vec2 p=v*1.03;float r=dot(p,p),px=k;float a=1.-smoothstep(1.-px,1.+px,sqrt(r));if(a<=0.){discard;}
+ float z=sqrt(max(0.,1.-r));vec3 n=vec3(p,z);float s=sin(c.y),o=cos(c.y);
+ float la=asin(clamp(n.z*s+n.y*o,-1.,1.));float lo=c.x+atan(n.x,n.z*o-n.y*s);
+ vec3 col=texture2D(t,vec2(fract(lo/6.2831853+.5),.5-la/3.1415927)).rgb;
+ float d=clamp(dot(n,normalize(vec3(-.45,.55,.75))),0.,1.);col*=.62+.5*d;col=mix(col,vec3(.55,.78,.95),pow(1.-z,3.)*.55);gl_FragColor=vec4(col*a,a);}`));
+ gl.linkProgram(pr);gl.useProgram(pr);const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ const im=new Image;im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);ready=true;draw()};im.src=TERRAIN;
+}
+function draw(){
+ const w=P.clientWidth;if(!w)return;const D=Math.min(2,devicePixelRatio||1),q=Math.round(w*D);
+ for(const c of[E,P])if(c.width!==q){c.width=q;c.height=q}
+ if(ready){gl.viewport(0,0,q,q);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(gl.getUniformLocation(pr,'c'),lon*rad,lat*rad);gl.uniform1f(gl.getUniformLocation(pr,'k'),2/q);gl.drawArrays(gl.TRIANGLES,0,3)}
+ const g=P.getContext('2d'),R=w/2/1.03;g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,w,w);
+ if(!gl){g.fillStyle='#5fa9dc';g.beginPath();g.arc(w/2,w/2,R,0,7);g.fill()}
+ const at=(lo,la)=>{const l=(lo-lon)*rad,f=la*rad,o=lat*rad;return[w/2+R*Math.cos(f)*Math.sin(l),w/2-R*(Math.cos(o)*Math.sin(f)-Math.sin(o)*Math.cos(f)*Math.cos(l)),Math.sin(o)*Math.sin(f)+Math.cos(o)*Math.cos(f)*Math.cos(l)]};
+ const pt=(s,r,c)=>{const[x,y,z]=at(s[4],s[5]);if(z<.04)return null;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.lineWidth=2;g.strokeStyle='#fff';g.stroke();return[x,y]};
+ for(let j=0;j<i;j++)pt(S[j],4,'#10212e');const h=pt(S[i],10,'#d2431f');
+ if(h){g.font='600 17px Jost,"Century Gothic",sans-serif';const t=S[i][2],tw=g.measureText(t).width+18,x=h[0]+14+tw>w?h[0]-14-tw:h[0]+14;g.fillStyle='#10212e';g.beginPath();g.rect(x,h[1]-34,tw,28);g.fill();g.fillStyle='#fff';g.fillText(t,x+9,h[1]-14)}
+}
+function turn(){cancelAnimationFrame(an);const a=lon,b=lat,dx=((S[i][4]-a+540)%360+360)%360-180,ty=Math.max(-30,Math.min(42,S[i][5]*.8));if(still){lon=a+dx;lat=ty;return draw()}
+ const t0=performance.now(),st=t=>{const u=Math.max(0,Math.min(1,(t-t0)/800)),e=u*u*(3-2*u);lon=a+dx*e;lat=b+(ty-b)*e;draw();if(u<1)an=requestAnimationFrame(st)};an=requestAnimationFrame(st)}
+const X=y=>(y-1850)/158*100;
+function lanes(){const N=[[UK],['France'],[DE],[US],[CN,'China'],['Commonwealth of East Africa','East Africa']],ev=[[1875,1880],[1905,1910],[1912,1924]].map(([a,b])=>`<u style="left:${X(a)}%;width:${X(b)-X(a)}%"></u>`).join('');
+ $('lanes').innerHTML=N.map(([n,s])=>`<div class="lane"><b>${s||n}</b><div class="tr">${ev}${S.map((e,j)=>e[3]===n?`<i data-j="${j}" style="left:${X(e[0])}%" title="${e[0]}: ${e[1]}"></i>`:'').join('')}</div></div>`).join('')+`<div class="lane"><b></b><div class="tr">${[1875,1900,1925,1950,1975,2000].map(y=>`<span style="left:${X(y)}%">${y}</span>`).join('')}</div></div>`}
+function show(n){i=(n+S.length)%S.length;const s=S[i];$('step').value=i;$('yr').textContent=s[0];$('nm').textContent=s[1];$('wh').textContent=s[2]+', '+s[3];$('tx').textContent=s[6];$('more').href='inventions.html#'+IDS[i];document.querySelectorAll('#lanes i').forEach(e=>e.classList.toggle('on',+e.dataset.j===i));turn()}
+const stop=()=>{clearInterval(tm);tm=0;$('play').textContent='Play'};
+$('step').max=S.length-1;$('step').oninput=e=>{stop();show(+e.target.value)};$('prev').onclick=()=>{stop();show(i-1)};$('next').onclick=()=>{stop();show(i+1)};
+$('play').onclick=()=>{if(tm)return stop();$('play').textContent='Pause';if(i===S.length-1)show(0);tm=setInterval(()=>{if(i>=S.length-1)return stop();show(i+1)},4200)};
+P.onpointerdown=e=>{cancelAnimationFrame(an);dg=[e.clientX,e.clientY,lon,lat];P.setPointerCapture(e.pointerId)};P.onpointermove=e=>{if(!dg)return;const k=150/P.clientWidth;lon=dg[2]-(e.clientX-dg[0])*k;lat=Math.max(-80,Math.min(80,dg[3]+(e.clientY-dg[1])*k));draw()};P.onpointerup=P.onpointercancel=()=>dg=null;
+lanes();const from=()=>IDS.indexOf(location.hash.slice(1));show(Math.max(0,from()));addEventListener('hashchange',()=>{if(from()>=0){stop();show(from())}});
+const ro=new ResizeObserver(draw);ro.observe(P);document.fonts?.ready.then(draw);
+}</script></body></html>
