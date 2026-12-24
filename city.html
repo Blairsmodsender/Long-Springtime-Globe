@@ -61,7 +61,7 @@ R.setPixelRatio(Math.min(devicePixelRatio,phone?1.6:1.75));R.outputEncoding=T.sR
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;$('view').append(R.domElement);
 R.domElement.setAttribute('aria-label','3D city. Drag to orbit, pinch or scroll to zoom, two fingers or right-drag to move.');
 const S=new T.Scene(),cam=new T.PerspectiveCamera(42,1,5,40000),ctl=new T.OrbitControls(cam,R.domElement);
-ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.maxPolarAngle=1.565;ctl.minDistance=120;ctl.maxDistance=11000;ctl.screenSpacePanning=false;
+ctl.enableDamping=true;ctl.dampingFactor=.07;ctl.maxPolarAngle=1.565;ctl.minDistance=55;ctl.maxDistance=11000;ctl.screenSpacePanning=false;
 S.fog=new T.FogExp2(0xffffff,.00009);
 const sun=new T.DirectionalLight(0xffffff,1),hemi=new T.HemisphereLight(0xffffff,0x776f66,1);
 sun.castShadow=true;sun.shadow.mapSize.set(phone?2048:4096,phone?2048:4096);sun.shadow.bias=-.0006;sun.shadow.normalBias=2;
@@ -513,7 +513,7 @@ B.low=1;
 return finish()}
 /* ---------- app ---------- */
 const V={ny:[['From the harbor',[-560,95,6500],[190,205,4400]],['Twin Towers',[-1150,330,5350],[-60,215,4580]],['Brooklyn Bridge',[1960,70,4440],[500,150,4590]],['Battery Bridge',[250,900,9050],[600,0,5750]],['Madison Square',[-500,150,800],[215,205,690]],['Midtown',[1350,430,330],[180,130,-900]],['Up the island',[-300,900,6700],[60,60,2400]],['From Central Park',[-330,240,-4100],[60,150,-900]]],
-fra:[['Old town from the river',[560,105,390],[-330,72,-60]],['Reichstag',[-1016,20,318],[-893,25,203]],['Römerberg',[84,58,58],[-34,8,24]],['Old lanes',[250,150,-330],[20,0,-70]],['Banks and ramparts',[-120,300,560],[-760,95,-230]],['Hellerhof',[-3600,330,1200],[-3910,0,620]],['Römerstadt',[-3010,260,-4150],[-3130,0,-4720]],['Praunheim',[-4800,240,-3400],[-5070,0,-3710]],['Westhausen',[-4660,250,-2220],[-4990,0,-2600]],['Street plan',[250,900,1250],[-60,0,-420]],['Docks',[1500,420,1050],[2700,0,-60]],['Whole city',[500,1700,3300],[-500,0,-500]]],
+fra:[['Old town from the river',[560,105,390],[-330,72,-60]],['Reichstag',[-1016,20,318],[-893,25,203]],['Römerberg',[84,58,58],[-34,8,24]],['Old lanes',[250,150,-330],[20,0,-70]],['Banks and ramparts',[-120,300,560],[-760,95,-230]],['Hellerhof',[-3600,330,1200],[-3910,0,620]],['Römerstadt',[-3010,260,-4150],[-3130,0,-4720]],['Praunheim',[-4800,240,-3400],[-5070,0,-3710]],['Westhausen',[-4660,250,-2220],[-4990,0,-2600]],['Street plan',[250,900,1250],[-60,0,-420]],['Docks',[1500,420,1050],[2700,0,-60]],['Whole city',[500,1700,3300],[-500,0,-500]],['Reichstag square',[-979, 7, 274],[-919, 19, 221]],['Gutleutstrasse window',[-2559,34,1454],[-1300,60,480]]],
 chi:[['From the lake',[2350,330,1250],[-650,185,250]],['Down Congress axis',[820,260,600],[-1700,70,600]],['The height line',[-420,520,2350],[-840,90,200]],['Spire and river',[-150,330,-1500],[-880,240,-300]],['Civic Center',[-1390,400,1190],[-1860,70,600]],['From the river mouth',[1250,170,-1250],[-750,120,100]],['The whole plan',[2100,2500,2300],[-350,0,560]]]};
 const NOTE={ny:()=>unbuilt?'Manhattan in 2008 with the original World Trade Center, plus three designs our world never finished: Metropolitan Life North, the NYSE Tower and the Brooklyn-Battery Bridge.':'Manhattan in 2008 with the original World Trade Center. Major landmarks are placed and sized from life; the blocks between them are generated.',
 fra:()=>'The capital of the German Empire. With no bombing in 1944, the medieval old town and the Paulskirche still stand. The inner city follows a Meyers map from about 1905 and August Ravenstein\'s city plan. The rest is traced from OpenStreetMap (© OpenStreetMap contributors), and the Nidda valley estates from plans by Manlio Michieletto (CC BY 4.0).'+(unbuilt?' Never built in our world: Ludwig Bohnstedt\'s Reichstag, the Millennium Tower and Ernst May\'s Goldstein.':''),
@@ -547,7 +547,7 @@ function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/in
 const ph=document.body.classList.contains('bare')?0:Math.min($('pane').offsetHeight,innerHeight*.45);cam.setViewOffset(innerWidth,innerHeight,0,ph*.42,innerWidth,innerHeight);cam.updateProjectionMatrix()}
 function draw(n){if(fly){let t=Math.min(1,(n-fly.s)/1900);const k=t*t*(3-2*t);cam.position.lerpVectors(fly.p0,fly.p,k);ctl.target.lerpVectors(fly.t0,fly.t,k);if(t===1)fly=null}
 if(mix){const t=Math.min(1,(n-mix.s)/1100);light(P[mix.a],P[mix.b],t);if(t===1)mix=null}
-ctl.update();if(cam.position.y<14)cam.position.y=14;ctl.target.y=Math.max(0,Math.min(400,ctl.target.y));if(!fly&&lastT.distanceTo(ctl.target)>350)shade();
+ctl.update();if(cam.position.y<7)cam.position.y=7;ctl.target.y=Math.max(0,Math.min(400,ctl.target.y));if(!fly&&lastT.distanceTo(ctl.target)>350)shade();
 const d=cam.position.y+cam.position.distanceTo(ctl.target)*.05,nr=Math.max(2,Math.min(60,d*.08));if(Math.abs(nr-cam.near)>.5){cam.near=nr;cam.updateProjectionMatrix()}
 sky.position.copy(cam.position);if(!still)U.time.value=n/1000%3600;R.render(S,cam);place()}
 let run=true;function loop(n){if(run)draw(n);requestAnimationFrame(loop)}
