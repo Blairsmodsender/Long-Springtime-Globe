@@ -2,7 +2,7 @@
 
 An interactive 3D globe of *The Long Springtime*, an alternate-history world, as it stands on January 1, 2008. It covers Earth and sixteen other worlds, from the Moon and Mars to Europa, Titan and Iapetus.
 
-**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 16 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
+**[Open the globe](https://blairsmodsender.github.io/Long-Springtime-Globe/)** · **[Download it (zip, 17 MB)](https://github.com/Blairsmodsender/Long-Springtime-Globe/raw/main/Long_Springtime_Globe.zip)**
 
 **[Open the atlas of computing](https://blairsmodsender.github.io/Long-Springtime-Globe/computing/)**: how this world finished Babbage's Engine and opened its internet in 1969, with an entry for each of 26 inventions.
 
@@ -10,7 +10,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
 - Browse everything from the **Planets**, **Countries** and **Cities** pages. They have links too: [#planets](https://blairsmodsender.github.io/Long-Springtime-Globe/#planets), [#countries](https://blairsmodsender.github.io/Long-Springtime-Globe/#countries) and [#cities](https://blairsmodsender.github.io/Long-Springtime-Globe/#cities).
-- Zoom right into **New York**, **Chicago**, **San Francisco**, **Frankfurt**, **Tokyo**, **Nanjing**, **Delhi**, **Benton** or **Little Rock** to enter the city in 3D, then zoom out to return to the globe.
+- Zoom right into **New York**, **Chicago**, **San Francisco**, **Frankfurt**, **Tokyo**, **Nanjing**, **Delhi**, **Benton**, **Little Rock** or **Hong Kong** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
 - Tap **History** for the story of the whole world. **Life beyond Earth** is on the Planets page.
@@ -23,7 +23,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
 
-Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago), [#san-francisco](https://blairsmodsender.github.io/Long-Springtime-Globe/#san-francisco), [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt), [#tokyo](https://blairsmodsender.github.io/Long-Springtime-Globe/#tokyo), [#nanjing](https://blairsmodsender.github.io/Long-Springtime-Globe/#nanjing), [#delhi](https://blairsmodsender.github.io/Long-Springtime-Globe/#delhi), [#benton](https://blairsmodsender.github.io/Long-Springtime-Globe/#benton), [#little-rock](https://blairsmodsender.github.io/Long-Springtime-Globe/#little-rock).
+Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago), [#san-francisco](https://blairsmodsender.github.io/Long-Springtime-Globe/#san-francisco), [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt), [#tokyo](https://blairsmodsender.github.io/Long-Springtime-Globe/#tokyo), [#nanjing](https://blairsmodsender.github.io/Long-Springtime-Globe/#nanjing), [#delhi](https://blairsmodsender.github.io/Long-Springtime-Globe/#delhi), [#benton](https://blairsmodsender.github.io/Long-Springtime-Globe/#benton), [#little-rock](https://blairsmodsender.github.io/Long-Springtime-Globe/#little-rock), [#hong-kong](https://blairsmodsender.github.io/Long-Springtime-Globe/#hong-kong).
 
 You can also link to a country's history, such as [Italy](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-ITA) or [Bharat](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-BHA).
 
@@ -38,7 +38,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - The other IPV Yeong pictures: Blair, made in Kerbal Space Program
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
 - Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
-- Street plans of Frankfurt, Tokyo, San Francisco, Nanjing, Delhi, Benton and Little Rock: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js`, `three/tokyo-plan.js`, `three/sf-plan.js`, `three/nanjing-plan.js`, `three/delhi-plan.js`, `three/benton-plan.js` and `three/littlerock-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
+- Street plans of Frankfurt, Tokyo, San Francisco, Nanjing, Delhi, Benton, Little Rock and Hong Kong: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js`, `three/tokyo-plan.js`, `three/sf-plan.js`, `three/nanjing-plan.js`, `three/delhi-plan.js`, `three/benton-plan.js`, `three/littlerock-plan.js` and `three/hongkong-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
 - San Francisco's boulevards, parks and Civic Center: traced from Daniel Burnham's 1905 plan. Hills: USGS 3DEP elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Capitol Hill and city wall: placed from published maps of the 1929 Capital Plan and Henry Murphy's design. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Xiaguan riverfront: adapted from the Nanjing Xiaguan Riverfront Master Plan by [Skidmore, Owings & Merrill](https://www.som.com/projects/nanjing-xiaguan-riverfront-master-plan/)
@@ -46,6 +46,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - Delhi's lake, avenue and institutions: based on written accounts of Edwin Lutyens' 1912 plan; the Record Office front is measured from photographs of the part that was built, and the Jam Sahib of Nawanagar's house from Lutyens' elevation in the RIBA Drawings Collection catalogue (fig. 79), its wings angled like those of his Hyderabad House and Goddards; the cathedral follows his March 1917 plan and elevation (figs. 52 and 53). The medical campus and Anthropological Museum are original designs. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Benton: the Jaelyn tower, campus, downtown and university are original designs. The courthouse is modelled on descriptions of the 1902 Saline County Courthouse
 - Little Rock: drawn from written accounts of John Nolen's 1913 park plan (Arkansas Times, City of Little Rock, Arkansas Heritage). The civic center and East Gate are new designs based on his ideas, not copies of his drawings. Hills: Mapzen/AWS Terrain Tiles
+- Hong Kong: never-built designs are simplified from published descriptions, not copied from drawings: the Bionic Tower by Eloy Celaya, María Rosa Cervera and Javier Gómez, the Kowloon Landmark Tower, Nina Tower as first proposed, Hopewell's Mega Tower, Norman Foster's West Kowloon canopy and Zaha Hadid's Peak Club. Independence Tower and the Kai Tak runway district are original designs. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Frankfurt's inner city: traced from the Meyers Konversations-Lexikon city map (6th edition, about 1905) and August Ravenstein's General-Plan, supplied by Blair
 - Römerstadt, Praunheim and Westhausen: traced and simplified from plans by Manlio Michieletto in *Urban Planning* 4(3), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)
