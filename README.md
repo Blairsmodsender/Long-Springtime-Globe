@@ -43,7 +43,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - Nanjing's Capitol Hill and city wall: placed from published maps of the 1929 Capital Plan and Henry Murphy's design. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Xiaguan riverfront: adapted from the Nanjing Xiaguan Riverfront Master Plan by [Skidmore, Owings & Merrill](https://www.som.com/projects/nanjing-xiaguan-riverfront-master-plan/)
 - Nanjing's Hexi axis: adapted from the Hexi Urban Eco Park vision by [AECOM](https://landezine-award.com/nanjing-hexi-urban-eco-park/). Tower heights: [Wikipedia](https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Nanjing)
-- Delhi's lake, avenue and institutions: based on written accounts of Edwin Lutyens' 1912 plan; the building designs are new. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
+- Delhi's lake, avenue and institutions: based on written accounts of Edwin Lutyens' 1912 plan; the Record Office front is measured from photographs of the part that was built, and the Jam Sahib of Nawanagar's house from Lutyens' elevation in the RIBA Drawings Collection catalogue (fig. 79). Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Frankfurt's inner city: traced from the Meyers Konversations-Lexikon city map (6th edition, about 1905) and August Ravenstein's General-Plan, supplied by Blair
 - Römerstadt, Praunheim and Westhausen: traced and simplified from plans by Manlio Michieletto in *Urban Planning* 4(3), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)
