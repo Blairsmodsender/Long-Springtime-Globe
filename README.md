@@ -13,8 +13,8 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 - Zoom right into **New York**, **Chicago**, **Frankfurt** or **Tokyo** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
-- Tap **History** at the bottom for the story of the whole world, or **Alien life** to see which other worlds are living ones.
-- Switch worlds in the row at the bottom to see which agencies hold what.
+- Tap **History** for the story of the whole world. **Life beyond Earth** is on the Planets page.
+- Pick a world on the Planets page to see which agencies hold what.
 - Tap a station to learn about it: Space Station Unity, the International Lunar Space Station or the Artificial Martian Magnetospheric Complex.
 - Tap the IPV Yeong, the first fusion ship, on its way home from Saturn above Earth.
 - Search for any place by name.
