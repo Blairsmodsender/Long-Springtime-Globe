@@ -42,6 +42,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - San Francisco's boulevards, parks and Civic Center: traced from Daniel Burnham's 1905 plan. Hills: USGS 3DEP elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Capitol Hill and city wall: placed from published maps of the 1929 Capital Plan and Henry Murphy's design. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Xiaguan riverfront: adapted from the Nanjing Xiaguan Riverfront Master Plan by [Skidmore, Owings & Merrill](https://www.som.com/projects/nanjing-xiaguan-riverfront-master-plan/)
+- Nanjing's Hexi axis: adapted from the Hexi Urban Eco Park vision by [AECOM](https://landezine-award.com/nanjing-hexi-urban-eco-park/). Tower heights: [Wikipedia](https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Nanjing)
 - Frankfurt's inner city: traced from the Meyers Konversations-Lexikon city map (6th edition, about 1905) and August Ravenstein's General-Plan, supplied by Blair
 - Römerstadt, Praunheim and Westhausen: traced and simplified from plans by Manlio Michieletto in *Urban Planning* 4(3), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)
