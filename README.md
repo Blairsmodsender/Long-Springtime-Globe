@@ -41,6 +41,7 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - Street plans of Frankfurt, Tokyo, San Francisco and Nanjing: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js`, `three/tokyo-plan.js`, `three/sf-plan.js` and `three/nanjing-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
 - San Francisco's boulevards, parks and Civic Center: traced from Daniel Burnham's 1905 plan. Hills: USGS 3DEP elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Capitol Hill and city wall: placed from published maps of the 1929 Capital Plan and Henry Murphy's design. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
+- Nanjing's Xiaguan riverfront: adapted from the Nanjing Xiaguan Riverfront Master Plan by [Skidmore, Owings & Merrill](https://www.som.com/projects/nanjing-xiaguan-riverfront-master-plan/)
 - Frankfurt's inner city: traced from the Meyers Konversations-Lexikon city map (6th edition, about 1905) and August Ravenstein's General-Plan, supplied by Blair
 - Römerstadt, Praunheim and Westhausen: traced and simplified from plans by Manlio Michieletto in *Urban Planning* 4(3), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)
