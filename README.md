@@ -10,7 +10,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 - Drag to turn, and pinch or scroll to zoom. Internal borders and more cities appear as you get closer.
 - Browse everything from the **Planets**, **Countries** and **Cities** pages. They have links too: [#planets](https://blairsmodsender.github.io/Long-Springtime-Globe/#planets), [#countries](https://blairsmodsender.github.io/Long-Springtime-Globe/#countries) and [#cities](https://blairsmodsender.github.io/Long-Springtime-Globe/#cities).
-- Zoom right into **New York**, **Chicago**, **San Francisco**, **Frankfurt**, **Tokyo** or **Nanjing** to enter the city in 3D, then zoom out to return to the globe.
+- Zoom right into **New York**, **Chicago**, **San Francisco**, **Frankfurt**, **Tokyo**, **Nanjing** or **Delhi** to enter the city in 3D, then zoom out to return to the globe.
 - Tap a country, region or space agency zone for its flag and details.
 - Tap **Read more** on any country for a summary of its history. Pages say whether they come from the lore or are incomplete history.
 - Tap **History** for the story of the whole world. **Life beyond Earth** is on the Planets page.
@@ -23,7 +23,7 @@ An interactive 3D globe of *The Long Springtime*, an alternate-history world, as
 
 Add a world's name to the end of the address, such as [#mars](https://blairsmodsender.github.io/Long-Springtime-Globe/#mars), [#moon](https://blairsmodsender.github.io/Long-Springtime-Globe/#moon) or [#ceres](https://blairsmodsender.github.io/Long-Springtime-Globe/#ceres).
 
-Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago), [#san-francisco](https://blairsmodsender.github.io/Long-Springtime-Globe/#san-francisco), [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt), [#tokyo](https://blairsmodsender.github.io/Long-Springtime-Globe/#tokyo) and [#nanjing](https://blairsmodsender.github.io/Long-Springtime-Globe/#nanjing).
+Cities have links too: [#new-york](https://blairsmodsender.github.io/Long-Springtime-Globe/#new-york), [#chicago](https://blairsmodsender.github.io/Long-Springtime-Globe/#chicago), [#san-francisco](https://blairsmodsender.github.io/Long-Springtime-Globe/#san-francisco), [#frankfurt](https://blairsmodsender.github.io/Long-Springtime-Globe/#frankfurt), [#tokyo](https://blairsmodsender.github.io/Long-Springtime-Globe/#tokyo), [#nanjing](https://blairsmodsender.github.io/Long-Springtime-Globe/#nanjing) and [#delhi](https://blairsmodsender.github.io/Long-Springtime-Globe/#delhi).
 
 You can also link to a country's history, such as [Italy](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-ITA) or [Bharat](https://blairsmodsender.github.io/Long-Springtime-Globe/#lore-BHA).
 
@@ -38,11 +38,12 @@ Download the zip, unzip it, and open `Long_Springtime_Globe.html` in a browser o
 - The other IPV Yeong pictures: Blair, made in Kerbal Space Program
 - Artificial Martian Magnetospheric Complex art: @NosuSuishinV2
 - Planet and moon imagery: NASA, JPL-Caltech, USGS, SSI, LPI, UCLA, MPS, DLR and IDA, partly by way of Stellarium
-- Street plans of Frankfurt, Tokyo, San Francisco and Nanjing: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js`, `three/tokyo-plan.js`, `three/sf-plan.js` and `three/nanjing-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
+- Street plans of Frankfurt, Tokyo, San Francisco, Nanjing and Delhi: traced from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors. The traced data in `three/frankfurt-plan.js`, `three/tokyo-plan.js`, `three/sf-plan.js`, `three/nanjing-plan.js` and `three/delhi-plan.js` is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/)
 - San Francisco's boulevards, parks and Civic Center: traced from Daniel Burnham's 1905 plan. Hills: USGS 3DEP elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Capitol Hill and city wall: placed from published maps of the 1929 Capital Plan and Henry Murphy's design. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Nanjing's Xiaguan riverfront: adapted from the Nanjing Xiaguan Riverfront Master Plan by [Skidmore, Owings & Merrill](https://www.som.com/projects/nanjing-xiaguan-riverfront-master-plan/)
 - Nanjing's Hexi axis: adapted from the Hexi Urban Eco Park vision by [AECOM](https://landezine-award.com/nanjing-hexi-urban-eco-park/). Tower heights: [Wikipedia](https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Nanjing)
+- Delhi's lake, avenue and institutions: based on written accounts of Edwin Lutyens' 1912 plan; the building designs are new. Hills: SRTM elevation data, from the Mapzen/AWS Terrain Tiles
 - Frankfurt's inner city: traced from the Meyers Konversations-Lexikon city map (6th edition, about 1905) and August Ravenstein's General-Plan, supplied by Blair
 - Römerstadt, Praunheim and Westhausen: traced and simplified from plans by Manlio Michieletto in *Urban Planning* 4(3), 2019, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - 3D cities drawn with [three.js](https://threejs.org) (MIT license)
